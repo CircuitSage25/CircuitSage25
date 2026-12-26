@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="222" viewBox="0 0 840 222" role="img" aria-label="Input 10101 produces overlapping matches at 35 and 55 nanoseconds">
+<rect width="840" height="222" rx="14" fill="#0b192e"/>
+<g font-family="DejaVu Sans Mono, monospace" font-size="20">
+<path d="M140 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<path d="M200 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<text text-anchor="middle" x="200" y="28" fill="#8ba6c8">15 ns</text>
+<path d="M260 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<path d="M320 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<text text-anchor="middle" x="320" y="28" fill="#8ba6c8">25 ns</text>
+<path d="M380 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<rect x="427" width="26" y="40" height="168" fill="#57ffdb" opacity=".1"/>
+<path d="M440 40V208" stroke="#5af3da" opacity="0.9" stroke-dasharray="4 5"/>
+<text text-anchor="middle" x="440" y="28" fill="#5af3da">35 ns</text>
+<path d="M500 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<path d="M560 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<text text-anchor="middle" x="560" y="28" fill="#8ba6c8">45 ns</text>
+<path d="M620 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<rect x="667" width="26" y="40" height="168" fill="#57ffdb" opacity=".1"/>
+<path d="M680 40V208" stroke="#5af3da" opacity="0.9" stroke-dasharray="4 5"/>
+<text text-anchor="middle" x="680" y="28" fill="#5af3da">55 ns</text>
+<path d="M740 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<path d="M800 40V208" stroke="#8ba6c8" opacity="0.26" stroke-dasharray="4 5"/>
+<text text-anchor="middle" x="800" y="28" fill="#8ba6c8">65 ns</text>
+<text x="22" y="67" fill="#a7c1df">clk</text><path d="M140 70H200V50H260V70H320V50H380V70H440V50H500V70H560V50H620V70H680V50H740V70H800" stroke="#a7c1df" stroke-width="3" fill="none"/>
+<text x="22" y="109" fill="#e1efff">bit_in</text><path d="M140 92H260V112H380V92H500V112H620V92H740V112H800" stroke="#e1efff" stroke-width="3" fill="none"/>
+<text x="22" y="151" fill="#509cff">mealy</text><path d="M140 154H380V134H440V154H620V134H680V154H800" stroke="#509cff" stroke-width="3" fill="none"/>
+<text x="22" y="193" fill="#3fdfc9">moore</text><path d="M140 196H440V176H560V196H680V176H800" stroke="#3fdfc9" stroke-width="3" fill="none"/>
+</g></svg>

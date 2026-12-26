@@ -1,50 +1,47 @@
-![Lawish Bhatia • CircuitSage25](assets/header.svg)
+![Lawish Bhatia · RTL design and verification · CircuitSage25](assets/header.svg)
 
-I’m Lawish Bhatia, pursuing a **B.Tech in Electronics and Communication Engineering at IIIT Una**. I’m interested in how a hardware specification turns into logic and how to prove that the logic behaves as intended. My portfolio pairs designs with repeatable tests and points out where simulation ends.
+I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engineering at **IIIT Una**. I design digital circuits in **Verilog** and write self-checking SystemVerilog testbenches. I’m especially interested in what happens at a clock edge and how to catch a design error before it reaches hardware.
 
-## Engineering interests
+[**Portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Simulation gallery](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_1_RESULTS.md) · [Project tracker](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PROJECT_TRACKER.md)
 
-| Domain | Topics I’m exploring |
+## Two matches in five bits
+
+The input `10101` contains two copies of `101`. The last bit of the first match starts the second. In my [sequence detector](https://github.com/CircuitSage25/FSM-Design-Collection), the Mealy output goes high before the rising edge. The Moore output goes high just after it.
+
+![Simulation from 10 to 65 ns. Highlighted clock edges at 35 and 55 ns separate the Mealy and Moore pulses.](assets/overlap.svg)
+
+**Testing a fault** · When I deliberately made the Moore detector forget the shared bit, the testbench caught the missing match just after the **55 ns** edge.
+
+[Verilog source](https://github.com/CircuitSage25/FSM-Design-Collection/blob/main/rtl/design.v) · [Testbench](https://github.com/CircuitSage25/FSM-Design-Collection/blob/main/tb/bench.sv) · [Fault log](https://github.com/CircuitSage25/FSM-Design-Collection/blob/main/results/faults.txt) · [Waveform](https://github.com/CircuitSage25/FSM-Design-Collection/blob/main/results/simulation.png)
+
+## Verilog projects
+
+| Design | What I checked |
 |---|---|
-| Digital design | VLSI, Verilog HDL, RTL design, FPGA development, computer architecture and RISC-V |
-| Design verification | SystemVerilog, assertions, coverage, scoreboards and UVM |
-| Silicon and boards | CMOS technology, ASIC physical design, analog electronics and PCB design |
-| Embedded systems | Microcontrollers, timers, interrupts and control systems |
-| Signals | DSP, analog communication and digital communication |
+| [Finite state machines](https://github.com/CircuitSage25/FSM-Design-Collection) | 2,339 cycles across sequence detectors, traffic lights and a vending machine |
+| [Arithmetic circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits) | Carry, borrow and signed overflow across all 1,024 input combinations |
+| [Sequential circuits](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) | Latch transparency, register timing and counter rollover over 274 cycles |
+| [Digital logic](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) | All 2,048 inputs to the routing, priority and comparison logic |
+| [HDLBits solutions](https://github.com/CircuitSage25/HDLBits-Verilog-Solutions) | Five original solutions tested locally over 512 cycles |
 
-## Engineering tools
+**5 of 50 projects published** · [Ten-phase roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
-![Verilog HDL • Icarus • Verilator • Yosys](assets/tools.svg)
+## How I verify a design
 
-My digital design workflow uses Icarus Verilog for simulation, Verilator for lint and Yosys for generic synthesis. I use Python for verification automation and Git for version control.
+![Verilog HDL, Icarus, Verilator and Yosys](assets/tools.svg)
 
-## ECE portfolio
+I run each testbench with **Icarus Verilog** and **Verilator**, then replay it on the generic netlist produced by **Yosys**. I also introduce three faults per project to check that the tests can detect them. Python and GitHub Actions automate these checks.
 
-**5 of 50 locally verified** · **5 project repositories published** · 10 phases
+<details>
+<summary><strong>Engineering interests and planned projects</strong></summary>
 
-[ECE-Engineering-Portfolio](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) tracks the roadmap, test evidence and remaining work.
+- **VLSI and verification** · FPGA development, SystemVerilog assertions, UVM, CMOS and ASIC physical design
+- **Computer architecture** · RISC-V pipelines, memory and clock domain crossing
+- **Embedded systems** · Microcontrollers, control systems, analog electronics and PCB design
+- **Signals and communications** · DSP, analog communication and digital modulation
 
-| Area | Project | Status |
-|---|---|---|
-| Combinational logic | [Verilog-Digital-Logic-Library](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) | Published |
-| Arithmetic datapaths | [Verilog-Arithmetic-Circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits) | Published |
-| Sequential logic | [Verilog-Sequential-Circuits](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) | Published |
-| HDLBits practice | [HDLBits-Verilog-Solutions](https://github.com/CircuitSage25/HDLBits-Verilog-Solutions) | Published |
-| Finite state machines | [FSM-Design-Collection](https://github.com/CircuitSage25/FSM-Design-Collection) | Published |
+Future projects include an asynchronous FIFO, a UVM lab, an OpenLane implementation, a pipelined RISC-V processor, an FIR accelerator and an OFDM system.
 
+</details>
 
-## Inside a simulation
-
-A 10101 input produces two overlapping matches. The Mealy detector asserts before each sampling edge, while the Moore output follows the state update. The testbench checks both observation points across every eight-bit input stream.
-
-[View the five simulation screenshots and verification results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_1_RESULTS.md)
-
-## Flagship roadmap
-
-These six projects are planned for later phases.
-
-- **Architecture** · RISC-V pipelined processor and asynchronous FIFO
-- **Verification and implementation** · UVM verification lab and RTL-to-GDSII with OpenLane
-- **DSP and communications** · FIR hardware accelerator and OFDM communication system
-
-<sub>Profile assets and text · [MIT](LICENSE) · Run `python3 scripts/check.py` to check local links.</sub>
+[MIT license](LICENSE)
