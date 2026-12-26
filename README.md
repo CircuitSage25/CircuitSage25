@@ -20,7 +20,7 @@ My digital design workflow uses Icarus Verilog for simulation, Verilator for lin
 
 ## ECE portfolio
 
-**5 of 50 locally verified** · **3 project repositories published** · 10 phases
+**5 of 50 locally verified** · **5 project repositories published** · 10 phases
 
 [ECE-Engineering-Portfolio](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) tracks the roadmap, test evidence and remaining work.
 
@@ -28,9 +28,9 @@ My digital design workflow uses Icarus Verilog for simulation, Verilator for lin
 |---|---|---|
 | Combinational logic | [Verilog-Digital-Logic-Library](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) | Published |
 | Arithmetic datapaths | [Verilog-Arithmetic-Circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits) | Published |
-| Sequential logic | `Verilog-Sequential-Circuits` | Verified locally |
+| Sequential logic | [Verilog-Sequential-Circuits](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) | Published |
 | HDLBits practice | [HDLBits-Verilog-Solutions](https://github.com/CircuitSage25/HDLBits-Verilog-Solutions) | Published |
-| Finite state machines | `FSM-Design-Collection` | Verified locally |
+| Finite state machines | [FSM-Design-Collection](https://github.com/CircuitSage25/FSM-Design-Collection) | Published |
 
 
 ## Inside a simulation
