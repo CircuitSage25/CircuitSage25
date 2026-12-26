@@ -1,0 +1,2 @@
+Lawish Bhatia | Electronics and Communication Engineering at IIIT Una | RTL, verification, embedded systems and DSP
+ece verilog rtl-design design-verification fpga embedded-systems dsp
