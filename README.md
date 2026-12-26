@@ -20,11 +20,24 @@ My digital design workflow uses Icarus Verilog for simulation, Verilator for lin
 
 ## ECE portfolio
 
-**0 of 50 locally verified** · **0 project repositories published** · 10 phases
+**5 of 50 locally verified** · **3 project repositories published** · 10 phases
 
-`ECE-Engineering-Portfolio` tracks the roadmap, test evidence and remaining work.
+[ECE-Engineering-Portfolio](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) tracks the roadmap, test evidence and remaining work.
 
-The first phase covers logic gates, arithmetic, registers, HDLBits exercises and controllers.
+| Area | Project | Status |
+|---|---|---|
+| Combinational logic | [Verilog-Digital-Logic-Library](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) | Published |
+| Arithmetic datapaths | [Verilog-Arithmetic-Circuits](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits) | Published |
+| Sequential logic | `Verilog-Sequential-Circuits` | Verified locally |
+| HDLBits practice | [HDLBits-Verilog-Solutions](https://github.com/CircuitSage25/HDLBits-Verilog-Solutions) | Published |
+| Finite state machines | `FSM-Design-Collection` | Verified locally |
+
+
+## Inside a simulation
+
+A 10101 input produces two overlapping matches. The Mealy detector asserts before each sampling edge, while the Moore output follows the state update. The testbench checks both observation points across every eight-bit input stream.
+
+[View the five simulation screenshots and verification results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_1_RESULTS.md)
 
 ## Flagship roadmap
 
