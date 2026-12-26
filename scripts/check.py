@@ -9,3 +9,10 @@ for doc in Path('.').rglob('*.md'):
         if not link.startswith(('https://', '#')):
             assert (doc.parent / link.split('#')[0]).exists(), (doc, link)
 print('PASS documentation and local links')
+
+# Check both <picture> variants, including the mobile-only source.
+import xml.etree.ElementTree as ET
+
+markup = Path('README.md').read_text()
+for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
+    ET.parse(asset)
