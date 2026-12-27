@@ -2,11 +2,11 @@
 
 I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engineering at **IIIT Una**. I build digital circuits in **Verilog** and use **SystemVerilog** to check reset behavior, clock domain crossings and bus handshakes.
 
-[**Portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Digital logic results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_1_RESULTS.md) · [Protocol results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_2_RESULTS.md) · [Roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
+[**Portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Digital logic results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DIGITAL_LOGIC_RESULTS.md) · [Protocol results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/RTL_PROTOCOL_RESULTS.md) · [Roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
 ## Hardware / VLSI
 
-[![Verilog](assets/badges/verilog.svg)](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/rtl/design.v) [![SystemVerilog](assets/badges/systemverilog.svg)](https://github.com/CircuitSage25/FSM-Design-Collection/blob/main/tb/bench.sv) [![FPGA roadmap](assets/badges/fpga.svg)](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md#day-6--computer-architecture-and-fpga) [![RTL Design](assets/badges/rtl-design.svg)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) [![Digital Design](assets/badges/digital-design.svg)](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) [![FSM](assets/badges/fsm.svg)](https://github.com/CircuitSage25/FSM-Design-Collection)
+[![Verilog](assets/badges/verilog.svg)](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/rtl/design.v) [![SystemVerilog](assets/badges/systemverilog.svg)](https://github.com/CircuitSage25/FSM-Design-Collection/blob/main/tb/bench.sv) [![FPGA roadmap](assets/badges/fpga.svg)](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md#fpga) [![RTL Design](assets/badges/rtl-design.svg)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) [![Digital Design](assets/badges/digital-design.svg)](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) [![FSM](assets/badges/fsm.svg)](https://github.com/CircuitSage25/FSM-Design-Collection)
 
 ## Portfolio analytics
 
@@ -15,7 +15,7 @@ I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engin
   <img src="assets/analytics.svg" alt="19 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 40 simulation runs passed and 30 injected faults detected.">
 </picture>
 
-<sub>Days 1–2 · 14 Verilog design files, 5 Verilog tests and 10 SystemVerilog benches. The chart counts files by language. [How the numbers are calculated](scripts/analytics.py)</sub>
+<sub>14 Verilog design files, 5 Verilog tests and 10 SystemVerilog benches. The chart counts files by language. [How the numbers are calculated](scripts/analytics.py)</sub>
 
 ## RTL design and hardware protocols
 
@@ -43,7 +43,7 @@ I tested what happens when a FIFO is full and the read clock stops. The [reset t
 
 ![Verilog HDL, Icarus Verilog, Verilator and Yosys](assets/tools.svg)
 
-I run the same self-checking testbench in **Icarus Verilog** and **Verilator**, then use **Yosys** to synthesize the design and repeat the tests on its gate-level netlist. Each Day 2 project also has a Verilog-2005 bench that runs before and after synthesis. [Replay all five tests](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_2_RESULTS.md#reproduce-the-checks).
+I run the same self-checking testbench in **Icarus Verilog** and **Verilator**, then use **Yosys** to synthesize the design and repeat the tests on its gate-level netlist. I also run standalone Verilog-2005 tests on the five RTL and protocol designs before and after synthesis. [Replay all five tests](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/RTL_PROTOCOL_RESULTS.md#reproduce-the-checks).
 
 I also test the testbench. For example, a four-bit adder can produce the correct sum with a broken overflow flag. My [arithmetic testbench](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/tb/bench.sv) checks both and [catches the fault](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/results/faults.txt) when overflow is forced low.
 
