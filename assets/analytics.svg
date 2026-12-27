@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="14 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 30 passing runs, 30 test faults detected."
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="19 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 40 passing runs, 30 test faults detected."
   width="852" height="210" viewBox="0 0 852 210">
-<title>14 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 30 passing runs, 30 test faults detected.</title>
+<title>19 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 40 passing runs, 30 test faults detected.</title>
 <defs>
   <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#09172b"/><stop offset="1" stop-color="#102643"/></linearGradient>
   <clipPath id="track"><rect x="28" y="81" width="364" height="14" rx="7"/></clipPath>
@@ -8,17 +8,17 @@
 <g font-family="Arial, DejaVu Sans, sans-serif" fill="#f0f6ff">
   <rect width="420" height="210" rx="14" fill="url(#bg)"/>
   <text x="28" y="44" font-size="23" font-weight="bold">HDL file breakdown</text>
-  <text x="392" y="43" text-anchor="end" font-size="16" fill="#b2c9e6">24 files</text>
+  <text x="392" y="43" text-anchor="end" font-size="16" fill="#b2c9e6">29 files</text>
   <g clip-path="url(#track)">
-    <rect x="28" y="81" width="211.17" height="14" fill="#50e0cd"/>
-    <rect x="241.17" y="81" width="150.83" height="14" fill="#559aff"/>
+    <rect x="28" y="81" width="237.17" height="14" fill="#50e0cd"/>
+    <rect x="267.17" y="81" width="124.83" height="14" fill="#559aff"/>
   </g>
   <g font-size="18">
     <circle cx="34" cy="131" r="6" fill="#50e0cd"/><text x="51" y="137">Verilog</text>
     <circle cx="34" cy="169" r="6" fill="#559aff"/><text x="51" y="175">SystemVerilog</text>
     <g text-anchor="end" fill="#c6daf2">
-      <text x="392" y="137">14 files  ·  58.3%</text>
-      <text x="392" y="175">10 files  ·  41.7%</text>
+      <text x="392" y="137">19 files  ·  65.5%</text>
+      <text x="392" y="175">10 files  ·  34.5%</text>
     </g>
   </g>
   <g transform="translate(432 0)">
@@ -32,7 +32,7 @@
     <text x="87" y="135" text-anchor="middle" font-size="28" font-weight="bold">20%</text>
     <text x="170" y="104" font-size="23" font-weight="bold">10 of 50 published</text>
     <g font-size="17" fill="#c6daf2">
-      <text x="170" y="140">30 simulation runs passed</text>
+      <text x="170" y="140">40 simulation runs passed</text>
       <text x="170" y="169">30 injected faults caught</text>
     </g>
   </g>

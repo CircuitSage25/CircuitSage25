@@ -12,22 +12,22 @@ I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engin
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="14 Verilog RTL files and 10 SystemVerilog testbenches. 10 of 50 projects published, 30 simulation runs passed and 30 injected faults detected.">
+  <img src="assets/analytics.svg" alt="19 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 40 simulation runs passed and 30 injected faults detected.">
 </picture>
 
-<sub>Days 1–2 · The chart counts HDL files in the ten project repositories. It excludes Python automation. [How the numbers are calculated](scripts/analytics.py)</sub>
+<sub>Days 1–2 · 14 Verilog design files, 5 Verilog tests and 10 SystemVerilog benches. The chart counts files by language. [How the numbers are calculated](scripts/analytics.py)</sub>
 
 ## RTL design and hardware protocols
 
-In my [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design), a read frees space before the writer can see it. I used an independent queue to check that the delay never caused a lost or reordered byte in the [three clock scenarios](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/blob/main/tb/bench.sv).
+I tested what happens when a FIFO is full and the read clock stops. The [reset test](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/blob/main/tb/check_v.v) flushes the queue, restarts the reader and checks that the next 128 bytes arrive in order.
 
 | Project | What I verified |
 |---|---|
-| [Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | 745 ordered reads across three clock pairs and all 17 occupancy levels |
-| [AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | 288 writes and 576 reads with independent response stalls |
-| [SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | 256 SPI exchanges and 48 I²C write attempts, including 24 stretched clocks |
-| [UART](https://github.com/CircuitSage25/UART-Controller-RTL) | 258 TX and 259 RX frames, including recovery after a framing error |
-| [32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | 66,560 vectors across 12 operations and four reserved opcodes |
+| [Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | 745 ordered reads across three clock pairs, plus reset with the read clock stopped |
+| [AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | 288 writes and 576 reads, plus sustained requests under backpressure |
+| [SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | 256 SPI exchanges and 256 I²C registers written and read back using repeated START |
+| [UART](https://github.com/CircuitSage25/UART-Controller-RTL) | Framing error recovery, baud mismatch and 256 consecutive RX bytes |
+| [32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | 66,560 vectors at 32 bits and all 4,096 input combinations at four bits |
 
 ## Verilog and digital logic
 
@@ -43,7 +43,7 @@ In my [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Des
 
 ![Verilog HDL, Icarus Verilog, Verilator and Yosys](assets/tools.svg)
 
-I run the same self-checking testbench in **Icarus Verilog** and **Verilator**, then use **Yosys** to synthesize the design and repeat the tests on its gate-level netlist. GitHub Actions runs the checks on every push.
+I run the same self-checking testbench in **Icarus Verilog** and **Verilator**, then use **Yosys** to synthesize the design and repeat the tests on its gate-level netlist. Each Day 2 project also has a Verilog-2005 bench that runs before and after synthesis. [Replay all five tests](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_2_RESULTS.md#reproduce-the-checks).
 
 I also test the testbench. For example, a four-bit adder can produce the correct sum with a broken overflow flag. My [arithmetic testbench](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/tb/bench.sv) checks both and [catches the fault](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/results/faults.txt) when overflow is forced low.
 

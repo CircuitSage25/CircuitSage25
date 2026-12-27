@@ -1,7 +1,7 @@
 """Refresh the portfolio snapshot with python3 scripts/analytics.py.
 
 Keep the published design repositories beside this checkout. The chart counts
-tracked HDL files by role. It does not use GitHub's byte-based language metric.
+tracked HDL files by language. It does not use GitHub's byte-based language metric.
 """
 from pathlib import Path
 from subprocess import check_output
@@ -24,14 +24,20 @@ GOAL = 50
 
 
 def read_snapshot():
-    rtl = benches = runs = faults = 0
+    verilog = benches = runs = faults = 0
     for name in PROJECTS:
         path = ROOT.parent / name
         files = check_output(["git", "ls-files"], cwd=path, text=True).splitlines()
         implementations = [f for f in files if f.startswith("rtl/") and f.endswith(".v")]
         tests = [f for f in files if f.startswith("tb/") and f.endswith(".sv")]
         assert implementations and tests, name
-        rtl += len(implementations)
+        verilog += len(implementations)
+        if "tb/check_v.v" in files:
+            verilog += 1
+            extra = (path / "results/verilog.txt").read_text().splitlines()
+            assert extra[0] == "IEEE 1364-2005 | Icarus RTL and Yosys netlist"
+            assert len(extra) == 2 and extra[1].startswith("PASS ")
+            runs += 2
         benches += len(tests)
         summary = (path / "results/summary.txt").read_text().splitlines()
         passes = [s for s in summary if s.startswith("PASS ")]
@@ -40,17 +46,17 @@ def read_snapshot():
         detections = (path / "results/faults.txt").read_text().splitlines()
         assert len(detections) == 3 and all(s.startswith("DETECTED ") for s in detections)
         faults += len(detections)
-    return rtl, benches, runs, faults
+    return verilog, benches, runs, faults
 
 
-def graphic(rtl, benches, runs, faults, compact=False):
-    total = rtl + benches
+def graphic(verilog, benches, runs, faults, compact=False):
+    total = verilog + benches
     count = len(PROJECTS)
-    split = 362 * rtl / total
+    split = 362 * verilog / total
     width, height = (420, 432) if compact else (852, 210)
     second = "0 222" if compact else "432 0"
     arc = 2 * pi * 54
-    label = (f"{rtl} Verilog files and {benches} SystemVerilog testbenches. "
+    label = (f"{verilog} Verilog files and {benches} SystemVerilog testbenches. "
              f"{count} of {GOAL} projects published, {runs} passing runs, "
              f"{faults} test faults detected.")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{label}"
@@ -72,7 +78,7 @@ def graphic(rtl, benches, runs, faults, compact=False):
     <circle cx="34" cy="131" r="6" fill="#50e0cd"/><text x="51" y="137">Verilog</text>
     <circle cx="34" cy="169" r="6" fill="#559aff"/><text x="51" y="175">SystemVerilog</text>
     <g text-anchor="end" fill="#c6daf2">
-      <text x="392" y="137">{rtl} files  ·  {rtl/total:.1%}</text>
+      <text x="392" y="137">{verilog} files  ·  {verilog/total:.1%}</text>
       <text x="392" y="175">{benches} files  ·  {benches/total:.1%}</text>
     </g>
   </g>
