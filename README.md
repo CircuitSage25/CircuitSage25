@@ -1,8 +1,8 @@
 ![Lawish Bhatia · Verilog, RTL design and verification · CircuitSage25](assets/header.svg)
 
-I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engineering at **IIIT Una**. I build digital circuits in **Verilog** and use **SystemVerilog** to check how they behave at clock edges, on reset and at arithmetic boundaries.
+I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engineering at **IIIT Una**. I build digital circuits in **Verilog** and use **SystemVerilog** to check reset behavior, clock domain crossings and bus handshakes.
 
-[**Portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Test results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_1_RESULTS.md) · [Roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
+[**Portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Digital logic results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_1_RESULTS.md) · [Protocol results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DAY_2_RESULTS.md) · [Roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
 ## Hardware / VLSI
 
@@ -12,12 +12,24 @@ I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engin
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="9 Verilog RTL files and 5 SystemVerilog testbenches. 5 of 50 projects published, 15 simulation runs passed and 15 injected faults detected.">
+  <img src="assets/analytics.svg" alt="14 Verilog RTL files and 10 SystemVerilog testbenches. 10 of 50 projects published, 30 simulation runs passed and 30 injected faults detected.">
 </picture>
 
-<sub>Day 1 snapshot · The chart counts HDL files in the five project repositories. It excludes Python automation. [How the numbers are calculated](scripts/analytics.py)</sub>
+<sub>Days 1–2 · The chart counts HDL files in the ten project repositories. It excludes Python automation. [How the numbers are calculated](scripts/analytics.py)</sub>
 
-## Verilog projects
+## RTL design and hardware protocols
+
+In my [asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design), a read frees space before the writer can see it. I used an independent queue to check that the delay never caused a lost or reordered byte in the [three clock scenarios](https://github.com/CircuitSage25/Asynchronous-FIFO-Design/blob/main/tb/bench.sv).
+
+| Project | What I verified |
+|---|---|
+| [Asynchronous FIFO](https://github.com/CircuitSage25/Asynchronous-FIFO-Design) | 745 ordered reads across three clock pairs and all 17 occupancy levels |
+| [AXI4-Lite](https://github.com/CircuitSage25/AXI4-Lite-Controller) | 288 writes and 576 reads with independent response stalls |
+| [SPI and I²C](https://github.com/CircuitSage25/SPI-I2C-Protocol-Controllers) | 256 SPI exchanges and 48 I²C write attempts, including 24 stretched clocks |
+| [UART](https://github.com/CircuitSage25/UART-Controller-RTL) | 258 TX and 259 RX frames, including recovery after a framing error |
+| [32-bit ALU](https://github.com/CircuitSage25/ALU32-RTL-Design) | 66,560 vectors across 12 operations and four reserved opcodes |
+
+## Verilog and digital logic
 
 | Project | What the tests check |
 |---|---|
@@ -43,7 +55,7 @@ I also test the testbench. For example, a four-bit adder can produce the correct
 - **Embedded systems** · Microcontrollers, control systems, analog electronics and PCB design
 - **Signals and communications** · DSP, analog communication and digital modulation
 
-Planned projects include an asynchronous FIFO, a UVM lab, an OpenLane implementation, a pipelined RISC-V processor, an FIR accelerator and an OFDM system.
+Planned projects include a UVM lab, an OpenLane implementation, a pipelined RISC-V processor, an FIR accelerator and an OFDM system.
 
 </details>
 

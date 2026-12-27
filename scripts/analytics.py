@@ -14,6 +14,11 @@ PROJECTS = (
     "Verilog-Sequential-Circuits",
     "HDLBits-Verilog-Solutions",
     "FSM-Design-Collection",
+    "ALU32-RTL-Design",
+    "UART-Controller-RTL",
+    "SPI-I2C-Protocol-Controllers",
+    "Asynchronous-FIFO-Design",
+    "AXI4-Lite-Controller",
 )
 GOAL = 50
 
