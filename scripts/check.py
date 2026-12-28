@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
+from analytics import graphic
 
 for item in ('LICENSE', 'README.md', '.github/metadata.txt', '.gitignore'):
     assert Path(item).stat().st_size, item
@@ -21,6 +22,14 @@ for doc in Path('.').rglob('*.md'):
 markup = Path('README.md').read_text()
 for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
     ET.parse(asset)
+counts = re.search(r'alt="(\d+) Verilog files and (\d+) SystemVerilog files\.', markup)
+assert counts, 'Missing HDL counts in the analytics image description'
+for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
+    expected = graphic(*map(int, counts.groups()), compact=compact)
+    assert (Path('assets') / name).read_text() == expected, name
+    assert ET.fromstring(expected).get('aria-label') in markup, name
+print('PASS desktop and mobile analytics match the README and domain list')
+
 badges = dict(re.findall(r'\[!\[([^\]]+)\]\(assets/badges/[^)]+\)\]\(([^)]+)\)', markup))
 assert set(badges) == {'Verilog', 'SystemVerilog', 'FPGA roadmap', 'RTL Design',
                        'Digital Design', 'FSM', 'LinkedIn', 'Gmail', 'GitHub'}

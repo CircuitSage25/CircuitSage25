@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="19 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 40 passing runs, 30 test faults detected."
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="19 Verilog files and 10 SystemVerilog files. Key ECE domains include Digital logic and RTL, Serial communication, SoC interfaces, Clock domain crossing, Design verification."
   width="852" height="210" viewBox="0 0 852 210">
-<title>19 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 40 passing runs, 30 test faults detected.</title>
+<title>19 Verilog files and 10 SystemVerilog files. Key ECE domains include Digital logic and RTL, Serial communication, SoC interfaces, Clock domain crossing, Design verification.</title>
 <defs>
   <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#09172b"/><stop offset="1" stop-color="#102643"/></linearGradient>
   <clipPath id="track"><rect x="28" y="81" width="364" height="14" rx="7"/></clipPath>
@@ -23,17 +23,13 @@
   </g>
   <g transform="translate(432 0)">
     <rect width="420" height="210" rx="14" fill="url(#bg)"/>
-    <text x="28" y="44" font-size="23" font-weight="bold">Portfolio progress</text>
-    <g fill="none" stroke-width="10">
-      <circle cx="87" cy="126" r="54" stroke="#244368"/>
-      <circle cx="87" cy="126" r="54" stroke="#50e0cd" stroke-linecap="round"
-        stroke-dasharray="67.86 339.29" transform="rotate(-90 87 126)"/>
-    </g>
-    <text x="87" y="135" text-anchor="middle" font-size="28" font-weight="bold">20%</text>
-    <text x="170" y="104" font-size="23" font-weight="bold">10 of 50 published</text>
-    <g font-size="17" fill="#c6daf2">
-      <text x="170" y="140">40 simulation runs passed</text>
-      <text x="170" y="169">30 injected faults caught</text>
+    <text x="28" y="44" font-size="23" font-weight="bold">Key ECE domains</text>
+    <g font-size="17">
+      <g transform="translate(0 77)"><circle cx="32" cy="-6" r="3.5" fill="#50e0cd"/><text x="46">Digital logic and RTL</text><text x="392" text-anchor="end" font-size="15" fill="#a9cbff">ALU · FSM</text></g>
+      <g transform="translate(0 104)"><circle cx="32" cy="-6" r="3.5" fill="#50e0cd"/><text x="46">Serial communication</text><text x="392" text-anchor="end" font-size="15" fill="#a9cbff">UART · SPI · I²C</text></g>
+      <g transform="translate(0 131)"><circle cx="32" cy="-6" r="3.5" fill="#50e0cd"/><text x="46">SoC interfaces</text><text x="392" text-anchor="end" font-size="15" fill="#a9cbff">AXI4-Lite</text></g>
+      <g transform="translate(0 158)"><circle cx="32" cy="-6" r="3.5" fill="#50e0cd"/><text x="46">Clock domain crossing</text><text x="392" text-anchor="end" font-size="15" fill="#a9cbff">Async FIFO</text></g>
+      <g transform="translate(0 185)"><circle cx="32" cy="-6" r="3.5" fill="#50e0cd"/><text x="46">Design verification</text><text x="392" text-anchor="end" font-size="15" fill="#a9cbff">Testbenches</text></g>
     </g>
   </g>
 </g>

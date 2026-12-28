@@ -5,7 +5,7 @@ tracked HDL files by language. It does not use GitHub's byte-based language metr
 """
 from pathlib import Path
 from subprocess import check_output
-from math import pi
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = (
@@ -20,11 +20,17 @@ PROJECTS = (
     "Asynchronous-FIFO-Design",
     "AXI4-Lite-Controller",
 )
-GOAL = 50
+DOMAINS = (
+    ("Digital logic and RTL", "ALU · FSM"),
+    ("Serial communication", "UART · SPI · I²C"),
+    ("SoC interfaces", "AXI4-Lite"),
+    ("Clock domain crossing", "Async FIFO"),
+    ("Design verification", "Testbenches"),
+)
 
 
 def read_snapshot():
-    verilog = benches = runs = faults = 0
+    verilog = benches = 0
     for name in PROJECTS:
         path = ROOT.parent / name
         files = check_output(["git", "ls-files"], cwd=path, text=True).splitlines()
@@ -37,31 +43,32 @@ def read_snapshot():
             extra = (path / "results/verilog.txt").read_text().splitlines()
             assert extra[0] == "IEEE 1364-2005 | Icarus RTL and Yosys netlist"
             assert len(extra) == 2 and extra[1].startswith("PASS ")
-            runs += 2
         benches += len(tests)
         summary = (path / "results/summary.txt").read_text().splitlines()
         passes = [s for s in summary if s.startswith("PASS ")]
         assert len(passes) == 3 and len(set(passes)) == 1, name
-        runs += len(passes)
         detections = (path / "results/faults.txt").read_text().splitlines()
         assert len(detections) == 3 and all(s.startswith("DETECTED ") for s in detections)
-        faults += len(detections)
-    return verilog, benches, runs, faults
+    return verilog, benches
 
 
-def graphic(verilog, benches, runs, faults, compact=False):
+def graphic(verilog, benches, compact=False):
     total = verilog + benches
-    count = len(PROJECTS)
     split = 362 * verilog / total
     width, height = (420, 432) if compact else (852, 210)
     second = "0 222" if compact else "432 0"
-    arc = 2 * pi * 54
-    label = (f"{verilog} Verilog files and {benches} SystemVerilog testbenches. "
-             f"{count} of {GOAL} projects published, {runs} passing runs, "
-             f"{faults} test faults detected.")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{label}"
+    label = (f"{verilog} Verilog files and {benches} SystemVerilog files. "
+             "Key ECE domains include " + ", ".join(name for name, _ in DOMAINS) + ".")
+    domain_rows = "\n".join(
+        f'      <g transform="translate(0 {77 + 27 * i})">'
+        f'<circle cx="32" cy="-6" r="3.5" fill="#50e0cd"/>'
+        f'<text x="46">{escape(name)}</text>'
+        f'<text x="392" text-anchor="end" font-size="15" fill="#a9cbff">{escape(example)}</text></g>'
+        for i, (name, example) in enumerate(DOMAINS)
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(label)}"
   width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-<title>{label}</title>
+<title>{escape(label)}</title>
 <defs>
   <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#09172b"/><stop offset="1" stop-color="#102643"/></linearGradient>
   <clipPath id="track"><rect x="28" y="81" width="364" height="14" rx="7"/></clipPath>
@@ -84,17 +91,9 @@ def graphic(verilog, benches, runs, faults, compact=False):
   </g>
   <g transform="translate({second})">
     <rect width="420" height="210" rx="14" fill="url(#bg)"/>
-    <text x="28" y="44" font-size="23" font-weight="bold">Portfolio progress</text>
-    <g fill="none" stroke-width="10">
-      <circle cx="87" cy="126" r="54" stroke="#244368"/>
-      <circle cx="87" cy="126" r="54" stroke="#50e0cd" stroke-linecap="round"
-        stroke-dasharray="{arc*count/GOAL:.2f} {arc:.2f}" transform="rotate(-90 87 126)"/>
-    </g>
-    <text x="87" y="135" text-anchor="middle" font-size="28" font-weight="bold">{count/GOAL:.0%}</text>
-    <text x="170" y="104" font-size="23" font-weight="bold">{count} of {GOAL} published</text>
-    <g font-size="17" fill="#c6daf2">
-      <text x="170" y="140">{runs} simulation runs passed</text>
-      <text x="170" y="169">{faults} injected faults caught</text>
+    <text x="28" y="44" font-size="23" font-weight="bold">Key ECE domains</text>
+    <g font-size="17">
+{domain_rows}
     </g>
   </g>
 </g>

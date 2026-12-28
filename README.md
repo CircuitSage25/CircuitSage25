@@ -12,7 +12,7 @@ I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engin
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="19 Verilog files and 10 SystemVerilog testbenches. 10 of 50 projects published, 40 simulation runs passed and 30 injected faults detected.">
+  <img src="assets/analytics.svg" alt="19 Verilog files and 10 SystemVerilog files. Key ECE domains include Digital logic and RTL, Serial communication, SoC interfaces, Clock domain crossing, Design verification.">
 </picture>
 
 <sub>14 Verilog design files, 5 Verilog tests and 10 SystemVerilog benches. The chart counts files by language. [How the numbers are calculated](scripts/analytics.py)</sub>
