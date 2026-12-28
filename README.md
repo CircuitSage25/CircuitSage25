@@ -2,7 +2,7 @@
 
 I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engineering at **IIIT Una**. I build digital circuits in **Verilog** and use **SystemVerilog** to check reset behavior, clock domain crossings and bus handshakes.
 
-[**Portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Digital logic results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DIGITAL_LOGIC_RESULTS.md) · [Protocol results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/RTL_PROTOCOL_RESULTS.md) · [Roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
+[**Portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [SystemVerilog results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/SYSTEMVERILOG_RESULTS.md) · [Digital logic results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/DIGITAL_LOGIC_RESULTS.md) · [Protocol results](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/RTL_PROTOCOL_RESULTS.md) · [Roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
 ## Hardware / VLSI
 
@@ -12,10 +12,22 @@ I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engin
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="19 Verilog files and 10 SystemVerilog files. Key ECE domains include Digital logic and RTL, Serial communication, SoC interfaces, Clock domain crossing, Design verification.">
+  <img src="assets/analytics.svg" alt="19 Verilog files and 22 SystemVerilog files. Key ECE domains include Digital logic and RTL, Serial communication, SoC interfaces, Clock domain crossing, Design verification.">
 </picture>
 
-<sub>14 Verilog design files, 5 Verilog tests and 10 SystemVerilog benches. The chart counts files by language. [How the numbers are calculated](scripts/analytics.py)</sub>
+<sub>The chart counts Verilog and SystemVerilog source files in the design, testbench and synthesis folders. [How the numbers are calculated](scripts/analytics.py)</sub>
+
+## SystemVerilog verification
+
+A FIFO can return the wrong byte even when every coverage bin has been hit. In my [coverage lab](https://github.com/CircuitSage25/Functional-Coverage-Lab), I check the data against a queue and compare the simulator’s cross coverage with independent counters.
+
+| Project | What I checked |
+|---|---|
+| [Functional coverage](https://github.com/CircuitSage25/Functional-Coverage-Lab) | All 20 combinations of FIFO command and occupancy, including rejected operations |
+| [Constrained-random ALU](https://github.com/CircuitSage25/Constrained-Random-Verification) | Two seeds, all 12 legal operations and byte-for-byte replay of seed 42 |
+| [Protocol assertions](https://github.com/CircuitSage25/SystemVerilog-Assertions) | Five injected violations, each caught by its intended assertion |
+| [Class-based testbench](https://github.com/CircuitSage25/SystemVerilog-OOP-Lab) | 128 masked writes and 264 reads using virtual methods and a scoreboard |
+| [Packet decoder](https://github.com/CircuitSage25/SystemVerilog-Fundamentals) | Every 16-bit word and all 131,072 flattened input combinations after synthesis |
 
 ## RTL design and hardware protocols
 
@@ -43,7 +55,9 @@ I tested what happens when a FIFO is full and the read clock stops. The [reset t
 
 ![Verilog HDL, Icarus Verilog, Verilator and Yosys](assets/tools.svg)
 
-I run the same self-checking testbench in **Icarus Verilog** and **Verilator**, then use **Yosys** to synthesize the design and repeat the tests on its gate-level netlist. I also run standalone Verilog-2005 tests on the five RTL and protocol designs before and after synthesis. [Replay all five tests](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/RTL_PROTOCOL_RESULTS.md#reproduce-the-checks).
+For the Verilog projects, I run the same self-checking testbench in **Icarus Verilog** and **Verilator**, then use **Yosys** to synthesize the design and repeat the tests on its gate-level netlist. I also run standalone Verilog-2005 tests on the five RTL and protocol designs before and after synthesis. [Replay all five tests](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/RTL_PROTOCOL_RESULTS.md#reproduce-the-checks).
+
+I use **Verilator** for SystemVerilog classes, assertions and covergroups, with **Z3** for constrained randomization. [See the tests and their limits](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/SYSTEMVERILOG_RESULTS.md).
 
 I also test the testbench. For example, a four-bit adder can produce the correct sum with a broken overflow flag. My [arithmetic testbench](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/tb/bench.sv) checks both and [catches the fault](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/results/faults.txt) when overflow is forced low.
 

@@ -19,45 +19,56 @@ PROJECTS = (
     "SPI-I2C-Protocol-Controllers",
     "Asynchronous-FIFO-Design",
     "AXI4-Lite-Controller",
+    "SystemVerilog-Fundamentals",
+    "SystemVerilog-OOP-Lab",
+    "SystemVerilog-Assertions",
+    "Constrained-Random-Verification",
+    "Functional-Coverage-Lab",
 )
 DOMAINS = (
     ("Digital logic and RTL", "ALU · FSM"),
     ("Serial communication", "UART · SPI · I²C"),
     ("SoC interfaces", "AXI4-Lite"),
     ("Clock domain crossing", "Async FIFO"),
-    ("Design verification", "Testbenches"),
+    ("Design verification", "SVA · Coverage"),
 )
 
 
 def read_snapshot():
-    verilog = benches = 0
+    verilog = systemverilog = 0
     for name in PROJECTS:
         path = ROOT.parent / name
         files = check_output(["git", "ls-files"], cwd=path, text=True).splitlines()
-        implementations = [f for f in files if f.startswith("rtl/") and f.endswith(".v")]
-        tests = [f for f in files if f.startswith("tb/") and f.endswith(".sv")]
-        assert implementations and tests, name
-        verilog += len(implementations)
+        hdl = [f for f in files if f.startswith(("rtl/", "tb/", "synth/"))]
+        assert any(f.startswith("rtl/") for f in hdl), name
+        assert any(f.startswith("tb/") for f in hdl), name
+        verilog += sum(f.endswith(".v") for f in hdl)
+        systemverilog += sum(f.endswith(".sv") for f in hdl)
+        summary = (path / "results/summary.txt").read_text().splitlines()
+        passes = [line for line in summary if line.startswith("PASS ")]
+        if "scripts/verify.py" in files and "tb/bench.sv" in files and not any(
+            f.startswith("rtl/") and f.endswith(".v") for f in hdl
+        ):
+            assert len(passes) == 1, name
+            assert any(line.startswith("DETECTED ") for line in summary), name
+            assert (path / "results/simulation.png").is_file(), name
+            continue
         if "tb/check_v.v" in files:
-            verilog += 1
             extra = (path / "results/verilog.txt").read_text().splitlines()
             assert extra[0] == "IEEE 1364-2005 | Icarus RTL and Yosys netlist"
             assert len(extra) == 2 and extra[1].startswith("PASS ")
-        benches += len(tests)
-        summary = (path / "results/summary.txt").read_text().splitlines()
-        passes = [s for s in summary if s.startswith("PASS ")]
         assert len(passes) == 3 and len(set(passes)) == 1, name
         detections = (path / "results/faults.txt").read_text().splitlines()
         assert len(detections) == 3 and all(s.startswith("DETECTED ") for s in detections)
-    return verilog, benches
+    return verilog, systemverilog
 
 
-def graphic(verilog, benches, compact=False):
-    total = verilog + benches
+def graphic(verilog, systemverilog, compact=False):
+    total = verilog + systemverilog
     split = 362 * verilog / total
     width, height = (420, 432) if compact else (852, 210)
     second = "0 222" if compact else "432 0"
-    label = (f"{verilog} Verilog files and {benches} SystemVerilog files. "
+    label = (f"{verilog} Verilog files and {systemverilog} SystemVerilog files. "
              "Key ECE domains include " + ", ".join(name for name, _ in DOMAINS) + ".")
     domain_rows = "\n".join(
         f'      <g transform="translate(0 {77 + 27 * i})">'
@@ -86,7 +97,7 @@ def graphic(verilog, benches, compact=False):
     <circle cx="34" cy="169" r="6" fill="#559aff"/><text x="51" y="175">SystemVerilog</text>
     <g text-anchor="end" fill="#c6daf2">
       <text x="392" y="137">{verilog} files  ·  {verilog/total:.1%}</text>
-      <text x="392" y="175">{benches} files  ·  {benches/total:.1%}</text>
+      <text x="392" y="175">{systemverilog} files  ·  {systemverilog/total:.1%}</text>
     </g>
   </g>
   <g transform="translate({second})">
