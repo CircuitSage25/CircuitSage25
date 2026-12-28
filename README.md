@@ -55,9 +55,9 @@ I tested what happens when a FIFO is full and the read clock stops. The [reset t
 
 ![Verilog HDL, Icarus Verilog, Verilator and Yosys](assets/tools.svg)
 
-For the Verilog projects, I run the same self-checking testbench in **Icarus Verilog** and **Verilator**, then use **Yosys** to synthesize the design and repeat the tests on its gate-level netlist. I also run standalone Verilog-2005 tests on the five RTL and protocol designs before and after synthesis. [Replay all five tests](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/RTL_PROTOCOL_RESULTS.md#reproduce-the-checks).
+For my ten Verilog projects, I simulate the RTL with **Icarus Verilog** and **Verilator**. I then use **Yosys** to synthesize the designs and compare 78 output signals against the resulting netlists. [Browse the tested revisions and simulation logs](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md).
 
-I use **Verilator** for SystemVerilog classes, assertions and covergroups, with **Z3** for constrained randomization. [See the tests and their limits](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/SYSTEMVERILOG_RESULTS.md).
+My SystemVerilog labs use **Verilator** for classes, assertions and covergroups, with **Z3** for constrained randomization. [See the tests and their limits](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/SYSTEMVERILOG_RESULTS.md).
 
 I also test the testbench. For example, a four-bit adder can produce the correct sum with a broken overflow flag. My [arithmetic testbench](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/tb/bench.sv) checks both and [catches the fault](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/results/faults.txt) when overflow is forced low.
 
