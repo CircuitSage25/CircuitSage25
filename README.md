@@ -12,10 +12,22 @@ I’m **Lawish Bhatia**, a B.Tech student in Electronics and Communication Engin
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="19 Verilog files and 22 SystemVerilog files. Key ECE domains include Digital logic and RTL, Serial communication, SoC interfaces, Clock domain crossing, Design verification.">
+  <img src="assets/analytics.svg" alt="23 Verilog files and 26 SystemVerilog files. Key ECE domains include Digital logic and RTL, Serial links, SoC interfaces, CMOS simulation, Design verification.">
 </picture>
 
-<sub>The chart counts Verilog and SystemVerilog source files in the design, testbench and synthesis folders. [How the numbers are calculated](scripts/analytics.py)</sub>
+<sub>The chart counts Verilog and SystemVerilog source files in the design, testbench and synthesis folders. It excludes SPICE netlists and automation scripts. [How the numbers are calculated](scripts/analytics.py)</sub>
+
+## Design verification and CMOS
+
+I built a UVM scoreboard for an 8-bit adder. Both 250 + 5 and 250 + 6 return 255. The scoreboard checks that only the second addition raises the clip flag. [Inspect the waveforms and test limits](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION_AND_CMOS_RESULTS.md).
+
+| Project | What I checked |
+|---|---|
+| [UVM adder](https://github.com/CircuitSage25/UVM-Verification-Lab) | 65,536 unique operand pairs, four directed cases and an injected bad response |
+| [Dual-port RAM](https://github.com/CircuitSage25/Dual-Port-RAM-Verification) | 2,304 command and address cases, 17 write collisions and all 18 bins |
+| [AXI4-Lite verification](https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification) | 642 writes, 1,284 reads and all 96 combinations of channel order, strobes and stalls |
+| [CMOS inverter](https://github.com/CircuitSage25/CMOS-Circuit-Simulation) | 0.9000 V switching point and 0.6655 V noise margins in a 1.8 V Level 1 model |
+| [Low-power multiplier](https://github.com/CircuitSage25/Low-Power-RTL-Design) | 69.8% fewer sampled product bit flips at 25% enable duty across 4,096 inputs |
 
 ## SystemVerilog verification
 
@@ -55,7 +67,7 @@ I tested what happens when a FIFO is full and the read clock stops. The [reset t
 
 ![Verilog HDL, Icarus Verilog, Verilator and Yosys](assets/tools.svg)
 
-For my ten Verilog projects, I simulate the RTL with **Icarus Verilog** and **Verilator**. I then use **Yosys** to synthesize the designs and compare 78 output signals against the resulting netlists. [Browse the tested revisions and simulation logs](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md).
+For my first ten Verilog projects, I simulate the RTL with **Icarus Verilog** and **Verilator**. I then use **Yosys** to synthesize the designs and compare 78 output signals against the resulting netlists. [Browse the tested revisions and simulation logs](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md).
 
 My SystemVerilog labs use **Verilator** for classes, assertions and covergroups, with **Z3** for constrained randomization. [See the tests and their limits](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/SYSTEMVERILOG_RESULTS.md).
 
@@ -69,7 +81,7 @@ I also test the testbench. For example, a four-bit adder can produce the correct
 - **Embedded systems** · Microcontrollers, control systems, analog electronics and PCB design
 - **Signals and communications** · DSP, analog communication and digital modulation
 
-Planned projects include a UVM lab, an OpenLane implementation, a pipelined RISC-V processor, an FIR accelerator and an OFDM system.
+Planned projects include an OpenLane implementation, a pipelined RISC-V processor, an FIR accelerator and an OFDM system.
 
 </details>
 

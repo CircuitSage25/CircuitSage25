@@ -24,13 +24,17 @@ PROJECTS = (
     "SystemVerilog-Assertions",
     "Constrained-Random-Verification",
     "Functional-Coverage-Lab",
+    "Dual-Port-RAM-Verification",
+    "UVM-Verification-Lab",
+    "AXI4-Lite-Protocol-Verification",
+    "Low-Power-RTL-Design",
 )
 DOMAINS = (
-    ("Digital logic and RTL", "ALU · FSM"),
-    ("Serial communication", "UART · SPI · I²C"),
-    ("SoC interfaces", "AXI4-Lite"),
-    ("Clock domain crossing", "Async FIFO"),
-    ("Design verification", "SVA · Coverage"),
+    ("Digital logic and RTL", "RAM · Low power"),
+    ("Serial links", "UART · SPI · I²C"),
+    ("SoC interfaces", "AXI4-Lite · CDC"),
+    ("CMOS simulation", "Noise · Delay"),
+    ("Design verification", "UVM · SVA"),
 )
 
 
@@ -46,9 +50,7 @@ def read_snapshot():
         systemverilog += sum(f.endswith(".sv") for f in hdl)
         summary = (path / "results/summary.txt").read_text().splitlines()
         passes = [line for line in summary if line.startswith("PASS ")]
-        if "scripts/verify.py" in files and "tb/bench.sv" in files and not any(
-            f.startswith("rtl/") and f.endswith(".v") for f in hdl
-        ):
+        if "scripts/simulator.py" in files and "tb/bench.sv" in files:
             assert len(passes) == 1, name
             assert any(line.startswith("DETECTED ") for line in summary), name
             assert (path / "results/simulation.png").is_file(), name
