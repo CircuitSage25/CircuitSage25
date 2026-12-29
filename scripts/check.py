@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
-from analytics import graphic
+from analytics import graphic, snapshot
 
 for item in ('LICENSE', 'README.md', '.github/metadata.txt', '.gitignore'):
     assert Path(item).stat().st_size, item
@@ -22,18 +22,39 @@ for doc in Path('.').rglob('*.md'):
 markup = Path('README.md').read_text()
 for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
     ET.parse(asset)
-counts = re.search(r'alt="(\d+) Verilog files and (\d+) SystemVerilog files\.', markup)
-assert counts, 'Missing HDL counts in the analytics image description'
+projects = snapshot()
+assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
 for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
-    expected = graphic(*map(int, counts.groups()), compact=compact)
+    expected = graphic(projects, compact=compact)
     assert (Path('assets') / name).read_text() == expected, name
     assert ET.fromstring(expected).get('aria-label') in markup, name
 print('PASS desktop and mobile analytics match the README and domain list')
 
-badges = dict(re.findall(r'\[!\[([^\]]+)\]\(assets/badges/[^)]+\)\]\(([^)]+)\)', markup))
-assert set(badges) == {'Verilog', 'SystemVerilog', 'FPGA roadmap', 'RTL Design',
-                       'Digital Design', 'FSM', 'LinkedIn', 'Gmail', 'GitHub'}
+groups = {
+    'Languages': ['Verilog', 'SystemVerilog', 'Python', 'SPICE'],
+    'Hardware / VLSI': ['Digital Design', 'RTL Design', 'FSM', 'FPGA roadmap'],
+    'Verification': ['UVM', 'SVA', 'Functional Coverage', 'Z3'],
+    'Simulation and debugging': ['Icarus Verilog', 'Verilator', 'GTKWave'],
+    'Synthesis and analysis': ['Yosys', 'ngspice', 'Matplotlib'],
+    'Automation and CI': ['Git', 'GNU Make', 'GitHub Actions'],
+}
+rows = re.findall(r'^\*\*(.+?)\*\*<br>\n(.+)$', markup, re.M)
+assert [heading for heading, _ in rows] == list(groups)
+pattern = r'\[!\[([^\]]+)\]\((assets/badges/[^)]+\.svg)\)\]\(([^)]+)\)'
+for heading, line in rows:
+    items = re.findall(pattern, line)
+    assert [label for label, _, _ in items] == groups[heading], heading
+    for label, path, href in items:
+        svg = ET.parse(path).getroot()
+        assert svg.get('height') == '21' and svg.findtext('{*}title') == label, path
+        assert href.startswith('https://github.com/CircuitSage25/'), href
+        repo = urlsplit(href).path.split('/')[2]
+        assert repo in projects or repo in {'CircuitSage25', 'ECE-Engineering-Portfolio'}, repo
+
+links = re.findall(pattern, markup)
+badges = {label: href for label, _, href in links}
+assert len(badges) == len(links) == sum(map(len, groups.values())) + 3
 assert urlsplit(badges['LinkedIn']).hostname in {'linkedin.com', 'www.linkedin.com'}
 assert urlsplit(badges['Gmail']).scheme == 'mailto'
 assert badges['GitHub'] == 'https://github.com/CircuitSage25'
-print('PASS documentation, SVGs and nine linked badges')
+print(f'PASS documentation, SVGs, {len(groups)} skill groups and {len(links)} linked badges')

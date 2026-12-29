@@ -1,34 +1,24 @@
-"""Refresh the portfolio snapshot with python3 scripts/analytics.py.
+"""Build the two profile cards with python3 scripts/analytics.py.
 
-Keep the published design repositories beside this checkout. The chart counts
-tracked HDL files by language. It does not use GitHub's byte-based language metric.
+Use --refresh with an authenticated GitHub CLI to update the saved language
+data. Each published design counts once. GitHub's largest language by bytes
+determines the primary language, except for the SPICE lab, where GitHub
+reports no language. Check its actual inverter netlist during refresh.
 """
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
-from subprocess import check_output
+import re
+import subprocess
+import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECTS = (
-    "Verilog-Digital-Logic-Library",
-    "Verilog-Arithmetic-Circuits",
-    "Verilog-Sequential-Circuits",
-    "HDLBits-Verilog-Solutions",
-    "FSM-Design-Collection",
-    "ALU32-RTL-Design",
-    "UART-Controller-RTL",
-    "SPI-I2C-Protocol-Controllers",
-    "Asynchronous-FIFO-Design",
-    "AXI4-Lite-Controller",
-    "SystemVerilog-Fundamentals",
-    "SystemVerilog-OOP-Lab",
-    "SystemVerilog-Assertions",
-    "Constrained-Random-Verification",
-    "Functional-Coverage-Lab",
-    "Dual-Port-RAM-Verification",
-    "UVM-Verification-Lab",
-    "AXI4-Lite-Protocol-Verification",
-    "Low-Power-RTL-Design",
-)
+SNAPSHOT = ROOT / "scripts/languages.json"
+OWNER = "CircuitSage25"
+COLORS = {"Verilog": "#e56612", "SystemVerilog": "#3178cf", "SPICE": "#8b68dc"}
 DOMAINS = (
     ("Digital logic and RTL", "RAM · Low power"),
     ("Serial links", "UART · SPI · I²C"),
@@ -38,76 +28,91 @@ DOMAINS = (
 )
 
 
-def read_snapshot():
-    verilog = systemverilog = 0
-    for name in PROJECTS:
-        path = ROOT.parent / name
-        files = check_output(["git", "ls-files"], cwd=path, text=True).splitlines()
-        hdl = [f for f in files if f.startswith(("rtl/", "tb/", "synth/"))]
-        assert any(f.startswith("rtl/") for f in hdl), name
-        assert any(f.startswith("tb/") for f in hdl), name
-        verilog += sum(f.endswith(".v") for f in hdl)
-        systemverilog += sum(f.endswith(".sv") for f in hdl)
-        summary = (path / "results/summary.txt").read_text().splitlines()
-        passes = [line for line in summary if line.startswith("PASS ")]
-        if "scripts/simulator.py" in files and "tb/bench.sv" in files:
-            assert len(passes) == 1, name
-            assert any(line.startswith("DETECTED ") for line in summary), name
-            assert (path / "results/simulation.png").is_file(), name
-            continue
-        if "tb/check_v.v" in files:
-            extra = (path / "results/verilog.txt").read_text().splitlines()
-            assert extra[0] == "IEEE 1364-2005 | Icarus RTL and Yosys netlist"
-            assert len(extra) == 2 and extra[1].startswith("PASS ")
-        assert len(passes) == 3 and len(set(passes)) == 1, name
-        detections = (path / "results/faults.txt").read_text().splitlines()
-        assert len(detections) == 3 and all(s.startswith("DETECTED ") for s in detections)
-    return verilog, systemverilog
+def api(path):
+    return json.loads(subprocess.check_output(["gh", "api", path], text=True))
 
 
-def graphic(verilog, systemverilog, compact=False):
-    total = verilog + systemverilog
-    split = 362 * verilog / total
+def read_language(name):
+    url = f"repos/{OWNER}/{name}"
+    languages = api(f"{url}/languages")
+    if name == "CMOS-Circuit-Simulation" and not languages:
+        circuit = api(f"{url}/contents/spice/inverter.cir")
+        if circuit["size"] > 0:
+            return "SPICE"
+    if not languages:
+        raise ValueError(f"GitHub has not classified {name}")
+    return max(languages, key=languages.get)
+
+
+def snapshot(refresh=False):
+    projects = json.loads(SNAPSHOT.read_text())
+    if refresh:
+        with ThreadPoolExecutor(4) as pool:
+            projects = dict(zip(projects, pool.map(read_language, projects)))
+    if not projects or not set(projects.values()) <= COLORS.keys():
+        raise ValueError("Check language data and extend the chart palette if needed")
+    if refresh:
+        SNAPSHOT.write_text(json.dumps(projects, indent=2) + "\n")
+    return projects
+
+
+def graphic(projects, compact=False):
+    counts = Counter(projects.values()).most_common()
+    total = len(projects)
     width, height = (420, 432) if compact else (852, 210)
     second = "0 222" if compact else "432 0"
-    label = (f"{verilog} Verilog files and {systemverilog} SystemVerilog files. "
-             "Key ECE domains include " + ", ".join(name for name, _ in DOMAINS) + ".")
-    domain_rows = "\n".join(
-        f'      <g transform="translate(0 {77 + 27 * i})">'
-        f'<circle cx="32" cy="-6" r="3.5" fill="#50e0cd"/>'
-        f'<text x="46">{escape(name)}</text>'
-        f'<text x="392" text-anchor="end" font-size="15" fill="#a9cbff">{escape(example)}</text></g>'
-        for i, (name, example) in enumerate(DOMAINS)
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(label)}"
+    summary = ", ".join(f"{name} {n / total:.0%}" for name, n in counts)
+    label = escape(f"Most Used Languages by primary language across {total} projects. "
+                   + summary + ". Key ECE domains include "
+                   + ", ".join(name for name, _ in DOMAINS) + ".")
+    bars, rows = [], []
+    offset = 0
+    for i, (name, n) in enumerate(counts):
+        color = COLORS[name]
+        x = 26 + 368 * offset / total
+        bars.append(f'    <rect x="{x:.2f}" y="80" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
+        offset += n
+        y = 120 + i * 31
+        rows.append(f'    <circle cx="33" cy="{y-5}" r="6.5" fill="{color}"/>'
+                    f'<text x="50" y="{y}">{escape(name)}</text>'
+                    f'<text x="317" y="{y}" text-anchor="end" font-size="15" class="muted">{n} {"project" if n==1 else "projects"}</text>'
+                    f'<text x="394" y="{y}" text-anchor="end" font-weight="bold">{n/total:.0%}</text>')
+    domains = []
+    for i, (name, example) in enumerate(DOMAINS):
+        y = 76 + i * 27
+        domains.append(f'    <circle cx="31" cy="{y-5}" r="3.5" fill="#14a49a"/>'
+                       f'<text x="45" y="{y}">{escape(name)}</text>'
+                       f'<text x="394" y="{y}" text-anchor="end" font-size="15" class="muted">{escape(example)}</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{label}"
   width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-<title>{escape(label)}</title>
+<title>{label}</title>
+<style>
+  .card {{ fill:#ffffff; stroke:#d0d7de }}
+  .title {{ font-weight:700; font-size:22px; fill:#2069cb }}
+  text {{ font-family:Arial,DejaVu Sans,sans-serif; fill:#26364a; font-variant-numeric:tabular-nums }}
+  .muted {{ fill:#55657a }}
+  @media (prefers-color-scheme:dark) {{
+    .card {{ fill:#101a2a; stroke:#304257 }}
+    .title {{ fill:#68adff }}
+    text {{ fill:#edf4ff }}
+    .muted {{ fill:#b5c9df }}
+  }}
+</style>
 <defs>
-  <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#09172b"/><stop offset="1" stop-color="#102643"/></linearGradient>
-  <clipPath id="track"><rect x="28" y="81" width="364" height="14" rx="7"/></clipPath>
+  <clipPath id="track"><rect x="26" y="80" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
-<g font-family="Arial, DejaVu Sans, sans-serif" fill="#f0f6ff">
-  <rect width="420" height="210" rx="14" fill="url(#bg)"/>
-  <text x="28" y="44" font-size="23" font-weight="bold">HDL file breakdown</text>
-  <text x="392" y="43" text-anchor="end" font-size="16" fill="#b2c9e6">{total} files</text>
+<g font-size="17">
+  <rect class="card" x="0.5" y="0.5" width="419" height="209" rx="10"/>
+  <text class="title" x="26" y="38">Most Used Languages</text>
+  <text class="muted" x="26" y="62" font-size="15">Primary language across {total} projects</text>
   <g clip-path="url(#track)">
-    <rect x="28" y="81" width="{split:.2f}" height="14" fill="#50e0cd"/>
-    <rect x="{30+split:.2f}" y="81" width="{362-split:.2f}" height="14" fill="#559aff"/>
+{chr(10).join(bars)}
   </g>
-  <g font-size="18">
-    <circle cx="34" cy="131" r="6" fill="#50e0cd"/><text x="51" y="137">Verilog</text>
-    <circle cx="34" cy="169" r="6" fill="#559aff"/><text x="51" y="175">SystemVerilog</text>
-    <g text-anchor="end" fill="#c6daf2">
-      <text x="392" y="137">{verilog} files  ·  {verilog/total:.1%}</text>
-      <text x="392" y="175">{systemverilog} files  ·  {systemverilog/total:.1%}</text>
-    </g>
-  </g>
+{chr(10).join(rows)}
   <g transform="translate({second})">
-    <rect width="420" height="210" rx="14" fill="url(#bg)"/>
-    <text x="28" y="44" font-size="23" font-weight="bold">Key ECE domains</text>
-    <g font-size="17">
-{domain_rows}
-    </g>
+    <rect class="card" x="0.5" y="0.5" width="419" height="209" rx="10"/>
+    <text class="title" x="26" y="38">Key ECE domains</text>
+{chr(10).join(domains)}
   </g>
 </g>
 </svg>
@@ -115,6 +120,19 @@ def graphic(verilog, systemverilog, compact=False):
 
 
 if __name__ == "__main__":
-    snapshot = read_snapshot()
-    for filename, compact in (("analytics.svg", False), ("analytics-mobile.svg", True)):
-        (ROOT / "assets" / filename).write_text(graphic(*snapshot, compact=compact))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true", help="query GitHub for the projects in languages.json")
+    projects = snapshot(parser.parse_args().refresh)
+    desktop = graphic(projects)
+    label = ET.fromstring(desktop).get("aria-label")
+    readme = ROOT / "README.md"
+    markup, replacements = re.subn(
+        r'<img src="assets/analytics\.svg" alt="[^"]*"',
+        f'<img src="assets/analytics.svg" alt="{escape(label)}"',
+        readme.read_text(),
+    )
+    if replacements != 1:
+        raise ValueError("Expected one desktop analytics image in README.md")
+    (ROOT / "assets/analytics.svg").write_text(desktop)
+    (ROOT / "assets/analytics-mobile.svg").write_text(graphic(projects, compact=True))
+    readme.write_text(markup)

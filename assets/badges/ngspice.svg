@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="21" viewBox="0 0 72 21" role="img" aria-label="ngspice">
+<title>ngspice</title>
+<rect width="72" height="21" fill="#8042a7"/>
+<path d="M1 8C4-2 6 2 8 8s5 10 7 0" transform="translate(4 3.5) scale(.875)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="21" y="15" fill="#fff" font-size="12" font-family="DejaVu Sans,Arial,sans-serif">ngspice</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="21" viewBox="0 0 77 21" role="img" aria-label="Verilator">
+<title>Verilator</title>
+<rect width="77" height="21" fill="#a13939"/>
+<path d="M1 9h3V3h5v8h4V6h2" transform="translate(4 3.5) scale(.875)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="21" y="15" fill="#fff" font-size="12" font-family="DejaVu Sans,Arial,sans-serif">Verilator</text>
+</svg>

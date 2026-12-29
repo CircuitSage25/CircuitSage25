@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="152" height="32" viewBox="0 0 152 32" role="img" aria-label="Digital Design">
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="21" viewBox="0 0 110 21" role="img" aria-label="Digital Design">
 <title>Digital Design</title>
-<rect width="152" height="32" fill="#007ac2"/>
-
-<text x="77.0" y="20.5" text-anchor="middle" fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="700" letter-spacing="1.35">DIGITAL DESIGN</text>
+<rect width="110" height="21" fill="#066cb4"/>
+<path d="M5 3h2a5 5 0 0 1 0 10H5z M1 6h4m-4 4h4m7-2h3" transform="translate(4 3.5) scale(.875)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="21" y="15" fill="#fff" font-size="12" font-family="DejaVu Sans,Arial,sans-serif">Digital Design</text>
 </svg>

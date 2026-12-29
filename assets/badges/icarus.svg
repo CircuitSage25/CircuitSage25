@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="21" viewBox="0 0 107 21" role="img" aria-label="Icarus Verilog">
+<title>Icarus Verilog</title>
+<rect width="107" height="21" fill="#334a7b"/>
+<path d="M4 2v12l10-6z" transform="translate(4 3.5) scale(.875)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="21" y="15" fill="#fff" font-size="12" font-family="DejaVu Sans,Arial,sans-serif">Icarus Verilog</text>
+</svg>

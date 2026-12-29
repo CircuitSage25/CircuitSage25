@@ -1,0 +1,22 @@
+{
+  "Verilog-Digital-Logic-Library": "Verilog",
+  "Verilog-Arithmetic-Circuits": "Verilog",
+  "HDLBits-Verilog-Solutions": "Verilog",
+  "Verilog-Sequential-Circuits": "Verilog",
+  "FSM-Design-Collection": "Verilog",
+  "ALU32-RTL-Design": "Verilog",
+  "UART-Controller-RTL": "Verilog",
+  "SPI-I2C-Protocol-Controllers": "Verilog",
+  "Asynchronous-FIFO-Design": "Verilog",
+  "AXI4-Lite-Controller": "Verilog",
+  "SystemVerilog-Fundamentals": "SystemVerilog",
+  "SystemVerilog-OOP-Lab": "SystemVerilog",
+  "SystemVerilog-Assertions": "SystemVerilog",
+  "Constrained-Random-Verification": "SystemVerilog",
+  "Functional-Coverage-Lab": "SystemVerilog",
+  "Dual-Port-RAM-Verification": "SystemVerilog",
+  "UVM-Verification-Lab": "SystemVerilog",
+  "AXI4-Lite-Protocol-Verification": "SystemVerilog",
+  "CMOS-Circuit-Simulation": "SPICE",
+  "Low-Power-RTL-Design": "Verilog"
+}

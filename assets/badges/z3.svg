@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="21" viewBox="0 0 42 21" role="img" aria-label="Z3">
+<title>Z3</title>
+<rect width="42" height="21" fill="#4e6077"/>
+<path d="M13 3H3l5 5-5 5h10" transform="translate(4 3.5) scale(.875)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="21" y="15" fill="#fff" font-size="12" font-family="DejaVu Sans,Arial,sans-serif">Z3</text>
+</svg>

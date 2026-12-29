@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="114" height="32" viewBox="0 0 114 32" role="img" aria-label="RTL Design">
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="21" viewBox="0 0 93 21" role="img" aria-label="RTL Design">
 <title>RTL Design</title>
-<rect width="114" height="32" fill="#d8b400"/>
-
-<text x="58.0" y="20.5" text-anchor="middle" fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="700" letter-spacing="1.35">RTL DESIGN</text>
+<rect width="93" height="21" fill="#996400"/>
+<path d="M4 4h8v8H4z M6 1v3m4-3v3M6 12v3m4-3v3M1 6h3m-3 4h3m8-4h3m-3 4h3M7 7h2v2H7z" transform="translate(4 3.5) scale(.875)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="21" y="15" fill="#fff" font-size="12" font-family="DejaVu Sans,Arial,sans-serif">RTL Design</text>
 </svg>
