@@ -27,16 +27,16 @@ assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
 for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
     expected = graphic(projects, compact=compact)
     assert (Path('assets') / name).read_text() == expected, name
+    assert not re.search(r'\d+ projects?\b', expected)
     assert ET.fromstring(expected).get('aria-label') in markup, name
 print('PASS desktop and mobile analytics match the README and domain list')
 
 groups = {
     'Languages': ['Verilog', 'SystemVerilog', 'Python', 'SPICE'],
     'Hardware / VLSI': ['Digital Design', 'RTL Design', 'FSM', 'FPGA roadmap'],
-    'Verification': ['UVM', 'SVA', 'Functional Coverage', 'Z3'],
+    'Verification': ['UVM', 'SVA', 'Functional Coverage'],
     'Simulation and debugging': ['Icarus Verilog', 'Verilator', 'GTKWave'],
     'Synthesis and analysis': ['Yosys', 'ngspice', 'Matplotlib'],
-    'Automation and CI': ['Git', 'GNU Make', 'GitHub Actions'],
 }
 rows = re.findall(r'^\*\*(.+?)\*\*<br>\n(.+)$', markup, re.M)
 assert [heading for heading, _ in rows] == list(groups)
@@ -45,13 +45,14 @@ for heading, line in rows:
     items = re.findall(pattern, line)
     assert [label for label, _, _ in items] == groups[heading], heading
     for label, path, href in items:
-        svg = ET.parse(path).getroot()
-        assert svg.get('height') == '21' and svg.findtext('{*}title') == label, path
         assert href.startswith('https://github.com/CircuitSage25/'), href
         repo = urlsplit(href).path.split('/')[2]
         assert repo in projects or repo in {'CircuitSage25', 'ECE-Engineering-Portfolio'}, repo
 
 links = re.findall(pattern, markup)
+for label, path, _ in links:
+    svg = ET.parse(path).getroot()
+    assert svg.get('height') == '21' and svg.findtext('{*}title') == label, path
 badges = {label: href for label, _, href in links}
 assert len(badges) == len(links) == sum(map(len, groups.values())) + 3
 assert urlsplit(badges['LinkedIn']).hostname in {'linkedin.com', 'www.linkedin.com'}

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 120 32" role="img" aria-label="LinkedIn">
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="21" viewBox="0 0 76 21" role="img" aria-label="LinkedIn">
 <title>LinkedIn</title>
-<rect width="120" height="32" fill="#0a66c2"/>
-<g fill="white" transform="translate(11 8)"><rect x="0" y="0" width="16" height="16" rx="1.4"/>
+<rect width="76" height="21" fill="#0a66c2"/>
+<g fill="white" transform="translate(4 3.5) scale(.875)"><rect x="0" y="0" width="16" height="16" rx="1.4"/>
 <g fill="#0a66c2"><circle cx="3.7" cy="3.6" r="1.42"/><path d="M2.5 6h2.4v7.6H2.5zm4 0h2.3v1.04h.04c.32-.62 1.1-1.24 2.25-1.24 2.43 0 2.89 1.53 2.89 3.56v4.24h-2.4V9.84c0-.9-.02-2.04-1.25-2.04-1.25 0-1.44.97-1.44 1.98v3.82H6.5z"/></g></g>
-<text x="72.0" y="20.5" text-anchor="middle" fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="700" letter-spacing="1.35">LINKEDIN</text>
+<text x="21" y="15" fill="#fff" font-size="12" font-family="DejaVu Sans,Arial,sans-serif">LinkedIn</text>
 </svg>

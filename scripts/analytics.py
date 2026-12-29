@@ -59,10 +59,10 @@ def snapshot(refresh=False):
 def graphic(projects, compact=False):
     counts = Counter(projects.values()).most_common()
     total = len(projects)
-    width, height = (420, 432) if compact else (852, 210)
-    second = "0 222" if compact else "432 0"
-    summary = ", ".join(f"{name} {n / total:.0%}" for name, n in counts)
-    label = escape(f"Most Used Languages by primary language across {total} projects. "
+    width, height = (420, 392) if compact else (852, 190)
+    second = "0 202" if compact else "432 0"
+    summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
+    label = escape("Most Used Languages by primary project language. "
                    + summary + ". Key ECE domains include "
                    + ", ".join(name for name, _ in DOMAINS) + ".")
     bars, rows = [], []
@@ -70,16 +70,18 @@ def graphic(projects, compact=False):
     for i, (name, n) in enumerate(counts):
         color = COLORS[name]
         x = 26 + 368 * offset / total
-        bars.append(f'    <rect x="{x:.2f}" y="80" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
+        bars.append(f'    <rect x="{x:.2f}" y="60" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
         offset += n
-        y = 120 + i * 31
-        rows.append(f'    <circle cx="33" cy="{y-5}" r="6.5" fill="{color}"/>'
-                    f'<text x="50" y="{y}">{escape(name)}</text>'
-                    f'<text x="317" y="{y}" text-anchor="end" font-size="15" class="muted">{n} {"project" if n==1 else "projects"}</text>'
-                    f'<text x="394" y="{y}" text-anchor="end" font-weight="bold">{n/total:.0%}</text>')
+        # Use a single legend column on phones to keep long names readable.
+        column, row = (0, i) if compact else divmod(i, 2)
+        left, right = (26, 394) if compact else ((26, 219), (249, 394))[column]
+        y = 104 + row * 29 if compact else 111 + row * 40
+        rows.append(f'    <circle cx="{left+6}" cy="{y-5}" r="6" fill="{color}"/>'
+                    f'<text x="{left+21}" y="{y}">{escape(name)}</text>'
+                    f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
     domains = []
     for i, (name, example) in enumerate(DOMAINS):
-        y = 76 + i * 27
+        y = 68 + i * 24
         domains.append(f'    <circle cx="31" cy="{y-5}" r="3.5" fill="#14a49a"/>'
                        f'<text x="45" y="{y}">{escape(name)}</text>'
                        f'<text x="394" y="{y}" text-anchor="end" font-size="15" class="muted">{escape(example)}</text>')
@@ -92,25 +94,26 @@ def graphic(projects, compact=False):
   text {{ font-family:Arial,DejaVu Sans,sans-serif; fill:#26364a; font-variant-numeric:tabular-nums }}
   .muted {{ fill:#55657a }}
   @media (prefers-color-scheme:dark) {{
-    .card {{ fill:#101a2a; stroke:#304257 }}
-    .title {{ fill:#68adff }}
+    .card {{ fill:#0d1117; stroke:#3d444d }}
+    .title {{ fill:#58a6ff }}
     text {{ fill:#edf4ff }}
-    .muted {{ fill:#b5c9df }}
+    .muted {{ fill:#c9d1d9 }}
   }}
 </style>
 <defs>
-  <clipPath id="track"><rect x="26" y="80" width="368" height="11" rx="5.5"/></clipPath>
+  <clipPath id="track"><rect x="26" y="60" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
 <g font-size="17">
-  <rect class="card" x="0.5" y="0.5" width="419" height="209" rx="10"/>
+  <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
-  <text class="muted" x="26" y="62" font-size="15">Primary language across {total} projects</text>
   <g clip-path="url(#track)">
 {chr(10).join(bars)}
   </g>
+  <g font-size="{17 if compact else 16}">
 {chr(10).join(rows)}
+  </g>
   <g transform="translate({second})">
-    <rect class="card" x="0.5" y="0.5" width="419" height="209" rx="10"/>
+    <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
     <text class="title" x="26" y="38">Key ECE domains</text>
 {chr(10).join(domains)}
   </g>
