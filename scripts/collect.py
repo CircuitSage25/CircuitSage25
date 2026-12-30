@@ -16,7 +16,7 @@ def repositories():
     while True:
         entries = api(f"users/{OWNER}/repos?type=owner&per_page=100&page={page}")
         for repo in entries:
-            if not repo["fork"] and not repo["private"] and repo["size"]:
+            if not repo["fork"] and not repo["private"]:
                 yield repo
         if len(entries) < 100:
             return
@@ -39,6 +39,8 @@ def collect():
                 continue
             if set(file.parts) & {"results", "build", "evidence", "vendor", "third_party"}:
                 continue
+            if not file.suffix or file.suffix in (".f", ".S", ".sdc"):
+                print("SOURCE", name, file, entry["size"])
             sources[file.suffix or file.name] += entry["size"]
         data[name] = {"languages": languages, "files": dict(sources)}
     return data
