@@ -2,9 +2,6 @@
   "ALU32-RTL-Design": {
     "Verilog": 1305
   },
-  "Asynchronous-FIFO-Design": {
-    "Verilog": 2219
-  },
   "AXI4-Lite-Controller": {
     "Verilog": 2406
   },
@@ -12,8 +9,11 @@
     "SystemVerilog": 8124,
     "Verilog": 2406
   },
-  "CircuitSage25": {},
+  "Asynchronous-FIFO-Design": {
+    "Verilog": 2219
+  },
   "CMOS-Circuit-Simulation": {},
+  "CircuitSage25": {},
   "Constrained-Random-Verification": {
     "SystemVerilog": 4671
   },
@@ -35,26 +35,12 @@
     "Verilog": 555
   },
   "RISC-V-Pipelined-Processor": {
-    "Assembly": 934,
-    "Makefile": 949,
-    "Python": 7410,
-    "Shell": 1783,
-    "SystemVerilog": 3674,
-    "Verilog": 6785
+    "Verilog": 6823
   },
   "RISC-V-Single-Cycle-Processor": {
-    "Assembly": 934,
-    "Makefile": 949,
-    "Python": 7407,
-    "Shell": 1783,
-    "SystemVerilog": 3674,
-    "Verilog": 4932
+    "Verilog": 4970
   },
   "RTL-Synthesis-Laboratory": {
-    "Makefile": 734,
-    "Python": 2818,
-    "Shell": 1578,
-    "SystemVerilog": 1344,
     "Verilog": 1209
   },
   "RTL-to-GDSII-OpenLane": {
@@ -64,11 +50,7 @@
     "Verilog": 8491
   },
   "Static-Timing-Analysis-Lab": {
-    "Makefile": 1270,
-    "Python": 3796,
-    "Shell": 397,
-    "SystemVerilog": 1079,
-    "Tcl": 911,
+    "Tcl": 541,
     "Verilog": 250
   },
   "SystemVerilog-Assertions": {

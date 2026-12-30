@@ -10,10 +10,10 @@ jobs:
       - run: python3 scripts/check.py | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
       - name: Collect current language totals from public repositories
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/analytics.py --refresh
           python3 scripts/check.py
-          echo "LANGUAGE-DATA $(jq -c . scripts/languages.json)"
+          git diff --stat -- README.md assets scripts/languages.json

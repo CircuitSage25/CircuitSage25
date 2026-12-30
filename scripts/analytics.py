@@ -2,7 +2,8 @@
 
 Run with --refresh and an authenticated GitHub CLI to update the snapshot.
 Count the bytes GitHub Linguist reports across public, non-fork repositories.
-All languages contribute to the denominator, even when outside the top five.
+Include up to five languages. The denominator covers the full eligible set.
+Keep the unmodified API response for each repository in languages.json.
 """
 import argparse
 from collections import Counter
@@ -57,21 +58,34 @@ def snapshot(refresh=False):
 
 def ranking(projects):
     totals = Counter()
-    for languages in projects.values():
-        totals.update(languages)
+    # GitHub counts the Verilator command line in options.f as Forth.
+    # The STA repo excludes constraints/ in .gitattributes, but the language
+    # API may still report accumulator.sdc until the next indexing pass.
+    # Only skip the exact configuration-only totals checked in these repos.
+    config_only = {
+        ("UVM-Verification-Lab", "Forth", 278),
+        ("Static-Timing-Analysis-Lab", "Tcl", 541),
+    }
+    for repo, languages in projects.items():
+        for name, size in languages.items():
+            if (repo, name, size) not in config_only:
+                totals[name] += size
+    if not totals:
+        raise ValueError("No source language bytes found")
     ranked = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
     return ranked[:5], sum(totals.values())
 
 
 def graphic(projects, compact=False):
     counts, total = ranking(projects)
-    width, height = (420, 442) if compact else (852, 190)
-    second = "0 252" if compact else "432 0"
+    extra = max(0, len(counts) - 3) * 25 if compact else 0
+    width, height = (420, 392 + extra) if compact else (852, 190)
+    second = f"0 {202 + extra}" if compact else "432 0"
     summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
     rest = total - sum(n for _, n in counts)
     if rest:
         summary += f", other languages {rest / total:.1%}"
-    label = escape("Most Used Languages by GitHub language bytes. "
+    label = escape("Most Used Languages by GitHub source bytes, excluding tool options and timing constraints. "
                    + summary + ". Key ECE domains include "
                    + ", ".join(name for name, _ in DOMAINS) + ".")
     bars, rows = [], []
@@ -81,9 +95,13 @@ def graphic(projects, compact=False):
         x = 26 + 368 * offset / total
         bars.append(f'    <rect x="{x:.2f}" y="60" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
         offset += n
-        column, row = (0, i) if compact else divmod(i, 3)
-        left, right = (26, 394) if compact else ((26, 221), (248, 394))[column]
-        y = 102 + row * 29 if compact else 101 + row * 32
+        single = compact or len(counts) <= 3
+        column, row = (0, i) if single else divmod(i, 3)
+        left, right = (26, 394) if single else ((26, 221), (248, 394))[column]
+        if len(counts) <= 2:
+            y = 111 + row * 40
+        else:
+            y = 102 + row * 29 if compact else 101 + row * 32
         rows.append(f'    <circle cx="{left+6}" cy="{y-5}" r="6" fill="{color}"/>'
                     f'<text x="{left+21}" y="{y}">{escape(name)}</text>'
                     f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
@@ -112,13 +130,13 @@ def graphic(projects, compact=False):
   <clipPath id="track"><rect x="26" y="60" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
 <g font-size="17">
-  <rect class="card" x="0.5" y="0.5" width="419" height="{239 if compact else 189}" rx="10"/>
+  <rect class="card" x="0.5" y="0.5" width="419" height="{189 + extra}" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
   <g clip-path="url(#track)">
     <rect x="26" y="60" width="368" height="11" fill="#737e8d"/>
 {chr(10).join(bars)}
   </g>
-  <g font-size="{17 if compact else 16}">
+  <g font-size="{17 if compact or len(counts) <= 3 else 16}">
 {chr(10).join(rows)}
   </g>
   <g transform="translate({second})">

@@ -34,7 +34,7 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="Most Used Languages by GitHub language bytes. SystemVerilog 38.8%, Verilog 34.4%, Python 16.9%, Shell 4.4%, Makefile 3.1%, other languages 2.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
+  <img src="assets/analytics.svg" alt="Most Used Languages by GitHub source bytes, excluding tool options and timing constraints. Verilog 52.6%, SystemVerilog 47.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
 </picture>
 
 ## 🌐 Connect With Me

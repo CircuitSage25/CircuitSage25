@@ -27,6 +27,9 @@ projects = snapshot()
 example = {'a': {'A': 10, 'B': 7, 'C': 6}, 'b': {'A': 2, 'D': 5, 'E': 4, 'F': 3}}
 assert ranking(example) == ([('A', 12), ('B', 7), ('C', 6), ('D', 5), ('E', 4)], 37)
 assert 'other languages 8.1%' in graphic(example)
+assert ranking({'UVM-Verification-Lab': {'Forth': 278, 'SystemVerilog': 12},
+                'Static-Timing-Analysis-Lab': {'Verilog': 15, 'Tcl': 541},
+                'Other': {'Tcl': 7}}) == ([('Verilog', 15), ('SystemVerilog', 12), ('Tcl', 7)], 34)
 top, total = ranking(projects)
 print('PASS GitHub byte totals', total, [(lang, f'{n/total:.1%}') for lang, n in top])
 assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
