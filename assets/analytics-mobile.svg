@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages by GitHub source bytes, excluding tool options and timing constraints. Verilog 52.6%, SystemVerilog 47.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification."
-  width="420" height="392" viewBox="0 0 420 392">
-<title>Most Used Languages by GitHub source bytes, excluding tool options and timing constraints. Verilog 52.6%, SystemVerilog 47.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.</title>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages by source bytes in four languages across public ECE projects. Verilog 13.9%, SystemVerilog 21.7%, Python 63.9%, SPICE 0.5%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification."
+  width="420" height="422" viewBox="0 0 420 422">
+<title>Most Used Languages by source bytes in four languages across public ECE projects. Verilog 13.9%, SystemVerilog 21.7%, Python 63.9%, SPICE 0.5%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.</title>
 <style>
   .card { fill:#ffffff; stroke:#d0d7de }
   .title { font-weight:700; font-size:22px; fill:#2069cb }
@@ -17,18 +17,21 @@
   <clipPath id="track"><rect x="26" y="60" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
 <g font-size="17">
-  <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
+  <rect class="card" x="0.5" y="0.5" width="419" height="219" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
   <g clip-path="url(#track)">
-    <rect x="26" y="60" width="368" height="11" fill="#737e8d"/>
-    <rect x="26.00" y="60" width="193.66" height="11" fill="#f1df5c"/>
-    <rect x="219.66" y="60" width="174.34" height="11" fill="#327dc1"/>
+    <rect x="26.00" y="60" width="51.19" height="11" fill="#f1df5c"/>
+    <rect x="77.19" y="60" width="79.78" height="11" fill="#327dc1"/>
+    <rect x="156.97" y="60" width="235.25" height="11" fill="#9c65d8"/>
+    <rect x="392.22" y="60" width="1.78" height="11" fill="#f07048"/>
   </g>
   <g font-size="17">
-    <circle cx="32" cy="106" r="6" fill="#f1df5c"/><text x="47" y="111">Verilog</text><text x="394" y="111" text-anchor="end" class="muted">52.6%</text>
-    <circle cx="32" cy="146" r="6" fill="#327dc1"/><text x="47" y="151">SystemVerilog</text><text x="394" y="151" text-anchor="end" class="muted">47.4%</text>
+    <circle cx="32" cy="98" r="6" fill="#f1df5c"/><text x="47" y="103">Verilog</text><text x="394" y="103" text-anchor="end" class="muted">13.9%</text>
+    <circle cx="32" cy="128" r="6" fill="#327dc1"/><text x="47" y="133">SystemVerilog</text><text x="394" y="133" text-anchor="end" class="muted">21.7%</text>
+    <circle cx="32" cy="158" r="6" fill="#9c65d8"/><text x="47" y="163">Python</text><text x="394" y="163" text-anchor="end" class="muted">63.9%</text>
+    <circle cx="32" cy="188" r="6" fill="#f07048"/><text x="47" y="193">SPICE</text><text x="394" y="193" text-anchor="end" class="muted">0.5%</text>
   </g>
-  <g transform="translate(0 202)">
+  <g transform="translate(0 232)">
     <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
     <text class="title" x="26" y="38">Key ECE domains</text>
     <circle cx="31" cy="63" r="3.5" fill="#14a49a"/><text x="45" y="68">Digital RTL</text><text x="394" y="68" text-anchor="end" font-size="15" class="muted">RAM · RISC-V</text>

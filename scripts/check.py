@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
-from analytics import graphic, ranking, snapshot
+from analytics import graphic, ranking, snapshot, source_sizes
 
 for item in ('LICENSE', 'README.md', '.github/metadata.txt', '.gitignore'):
     assert Path(item).stat().st_size, item
@@ -23,15 +23,24 @@ markup = Path('README.md').read_text()
 for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
     ET.parse(asset)
 projects = snapshot()
-# Verify byte weighting across repos and inclusion of the tail in the denominator.
-example = {'a': {'A': 10, 'B': 7, 'C': 6}, 'b': {'A': 2, 'D': 5, 'E': 4, 'F': 3}}
-assert ranking(example) == ([('A', 12), ('B', 7), ('C', 6), ('D', 5), ('E', 4)], 37)
-assert 'other languages 8.1%' in graphic(example)
-assert ranking({'UVM-Verification-Lab': {'Forth': 278, 'SystemVerilog': 12},
-                'Static-Timing-Analysis-Lab': {'Verilog': 15, 'Tcl': 541},
-                'Other': {'Tcl': 7}}) == ([('Verilog', 15), ('SystemVerilog', 12), ('Tcl', 7)], 34)
+# The chart includes support files but excludes generated copies and symlinks.
+sample = {"truncated": False, "tree": [
+    {"path": path, "size": size, "mode": "100644", "type": "blob"}
+    for path, size in [("rtl/core.v", 110), ("rtl/constants.vh", 5), ("tb/check.sv", 39),
+                       ("scripts/check.py", 37), ("spice/transfer.cir", 9),
+                       ("build/netlist.v", 999), ("results/plot.py", 99), ("README.md", 70)]
+]}
+sample["tree"].append({"path": "alias.v", "size": 16, "type": "blob", "mode": "120000"})
+try:
+    source_sizes(dict(sample, truncated=True))
+except ValueError:
+    pass
+else:
+    raise AssertionError("Incomplete repository trees must be rejected")
+assert ranking({"sample": source_sizes(sample)}) == (
+    [("Verilog", 115), ("SystemVerilog", 39), ("Python", 37), ("SPICE", 9)], 200)
 top, total = ranking(projects)
-print('PASS GitHub byte totals', total, [(lang, f'{n/total:.1%}') for lang, n in top])
+print('PASS project byte totals', total, [(lang, f'{n/total:.1%}') for lang, n in top])
 assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
 for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
     expected = graphic(projects, compact=compact)

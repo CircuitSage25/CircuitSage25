@@ -1,14 +1,15 @@
-"""Build both profile cards with python3 scripts/analytics.py.
+"""Build the profile cards from measured source bytes in public ECE projects.
 
-Run with --refresh and an authenticated GitHub CLI to update the snapshot.
-Count the bytes GitHub Linguist reports across public, non-fork repositories.
-Include up to five languages. The denominator covers the full eligible set.
-Keep the unmodified API response for each repository in languages.json.
+Run python3 scripts/analytics.py --refresh with an authenticated GitHub CLI.
+Read default-branch Git trees directly so testbenches, Python scripts and
+SPICE netlists count even when excluded from GitHub's primary-language label.
+Profile and portfolio maintenance code, vendor files and build outputs are
+excluded. A source file contributes once in each project that uses it.
 """
 import argparse
 from collections import Counter
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import xml.etree.ElementTree as ET
@@ -17,7 +18,14 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "scripts/languages.json"
 OWNER = "CircuitSage25"
-COLORS = ("#f1df5c", "#327dc1", "#9752bf", "#e75531", "#3986a8")
+LANGUAGES = {
+    "Verilog": ("#f1df5c", {".v", ".vh"}),
+    "SystemVerilog": ("#327dc1", {".sv", ".svh"}),
+    "Python": ("#9c65d8", {".py"}),
+    "SPICE": ("#f07048", {".cir", ".sp", ".spi", ".spice"}),
+}
+SKIP = {"vendor", "third_party", "build", "results", "evidence", "generated", ".venv"}
+INDEXES = {OWNER, "ECE-Engineering-Portfolio"}
 DOMAINS = (
     ("Digital RTL", "RAM · RISC-V"),
     ("Interfaces", "UART · SPI · AXI4-Lite"),
@@ -31,6 +39,21 @@ def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path], text=True))
 
 
+def source_sizes(tree):
+    if tree["truncated"]:
+        raise ValueError("Cannot use an incomplete repository tree")
+    sizes = Counter()
+    for entry in tree["tree"]:
+        path = PurePosixPath(entry["path"])
+        if entry["type"] != "blob" or entry["mode"] == "120000" or SKIP.intersection(path.parts):
+            continue
+        for language, (_, extensions) in LANGUAGES.items():
+            if path.suffix.lower() in extensions and entry["size"]:
+                sizes[language] += entry["size"]
+                break
+    return dict(sizes)
+
+
 def snapshot(refresh=False):
     if refresh:
         repos = {}
@@ -38,19 +61,22 @@ def snapshot(refresh=False):
         while True:
             entries = api(f"users/{OWNER}/repos?type=owner&per_page=100&page={page}")
             for repo in entries:
-                if not repo["private"] and not repo["fork"]:
+                if not repo["private"] and not repo["fork"] and repo["name"] not in INDEXES:
                     name = repo["name"]
-                    repos[name] = api(f"repos/{OWNER}/{name}/languages")
+                    branch = repo["default_branch"]
+                    tree = api(f"repos/{OWNER}/{name}/git/trees/{branch}?recursive=1")
+                    repos[name] = source_sizes(tree)
             if len(entries) < 100:
                 break
             page += 1
     else:
         repos = json.loads(SNAPSHOT.read_text())
     if not any(repos.values()) or any(
-        not isinstance(size, int) or size <= 0
-        for languages in repos.values() for size in languages.values()
+        name not in LANGUAGES or type(size) is not int or size <= 0
+        for languages in repos.values() for name, size in languages.items()
     ):
         raise ValueError("Expected positive GitHub language byte counts")
+    ranking(repos)
     if refresh:
         SNAPSHOT.write_text(json.dumps(repos, sort_keys=True, indent=2) + "\n")
     return repos
@@ -58,50 +84,32 @@ def snapshot(refresh=False):
 
 def ranking(projects):
     totals = Counter()
-    # GitHub counts the Verilator command line in options.f as Forth.
-    # The STA repo excludes constraints/ in .gitattributes, but the language
-    # API may still report accumulator.sdc until the next indexing pass.
-    # Only skip the exact configuration-only totals checked in these repos.
-    config_only = {
-        ("UVM-Verification-Lab", "Forth", 278),
-        ("Static-Timing-Analysis-Lab", "Tcl", 541),
-    }
-    for repo, languages in projects.items():
-        for name, size in languages.items():
-            if (repo, name, size) not in config_only:
-                totals[name] += size
-    if not totals:
-        raise ValueError("No source language bytes found")
-    ranked = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
-    return ranked[:5], sum(totals.values())
+    for sizes in projects.values():
+        totals.update(sizes)
+    if not all(totals[name] for name in LANGUAGES):
+        raise ValueError("Every listed language must have measured source bytes")
+    return [(name, totals[name]) for name in LANGUAGES], sum(totals.values())
 
 
 def graphic(projects, compact=False):
     counts, total = ranking(projects)
-    extra = max(0, len(counts) - 3) * 25 if compact else 0
-    width, height = (420, 392 + extra) if compact else (852, 190)
-    second = f"0 {202 + extra}" if compact else "432 0"
+    extra = 30 if compact else 0
+    width, height = (420, 422) if compact else (852, 190)
+    second = "0 232" if compact else "432 0"
     summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
-    rest = total - sum(n for _, n in counts)
-    if rest:
-        summary += f", other languages {rest / total:.1%}"
-    label = escape("Most Used Languages by GitHub source bytes, excluding tool options and timing constraints. "
+    label = escape("Most Used Languages by source bytes in four languages across public ECE projects. "
                    + summary + ". Key ECE domains include "
                    + ", ".join(name for name, _ in DOMAINS) + ".")
     bars, rows = [], []
     offset = 0
     for i, (name, n) in enumerate(counts):
-        color = COLORS[i]
+        color = LANGUAGES[name][0]
         x = 26 + 368 * offset / total
         bars.append(f'    <rect x="{x:.2f}" y="60" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
         offset += n
-        single = compact or len(counts) <= 3
-        column, row = (0, i) if single else divmod(i, 3)
-        left, right = (26, 394) if single else ((26, 221), (248, 394))[column]
-        if len(counts) <= 2:
-            y = 111 + row * 40
-        else:
-            y = 102 + row * 29 if compact else 101 + row * 32
+        column, row = (0, i) if compact else divmod(i, 2)
+        left, right = (26, 394) if compact else ((26, 223), (245, 394))[column]
+        y = 103 + row * 30 if compact else 111 + row * 40
         rows.append(f'    <circle cx="{left+6}" cy="{y-5}" r="6" fill="{color}"/>'
                     f'<text x="{left+21}" y="{y}">{escape(name)}</text>'
                     f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
@@ -133,10 +141,9 @@ def graphic(projects, compact=False):
   <rect class="card" x="0.5" y="0.5" width="419" height="{189 + extra}" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
   <g clip-path="url(#track)">
-    <rect x="26" y="60" width="368" height="11" fill="#737e8d"/>
 {chr(10).join(bars)}
   </g>
-  <g font-size="{17 if compact or len(counts) <= 3 else 16}">
+  <g font-size="{17 if compact else 16}">
 {chr(10).join(rows)}
   </g>
   <g transform="translate({second})">
