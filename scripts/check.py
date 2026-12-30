@@ -25,15 +25,15 @@ for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
 projects = snapshot()
 # Verify byte weighting across repos and inclusion of the tail in the denominator.
 example = {'a': {'A': 10, 'B': 7, 'C': 6}, 'b': {'A': 2, 'D': 5, 'E': 4, 'F': 3}}
-assert ranking(example) == ([('A', 12), ('B', 7), ('C', 6), ('D', 5), ('E', 4)], 35)
-assert 'other languages 8.6%' in graphic(example)
+assert ranking(example) == ([('A', 12), ('B', 7), ('C', 6), ('D', 5), ('E', 4)], 37)
+assert 'other languages 8.1%' in graphic(example)
 top, total = ranking(projects)
 print('PASS GitHub byte totals', total, [(lang, f'{n/total:.1%}') for lang, n in top])
 assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
 for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
     expected = graphic(projects, compact=compact)
     assert (Path('assets') / name).read_text() == expected, name
-    labels = [node.text for node in ET.fromstring(expected).iter('{*}text')]
+    labels = [node.text for node in ET.fromstring(expected).findall('.//{*}text')]
     assert [s for s in labels if s.endswith('%')] == [f'{n/total:.1%}' for _, n in top]
     assert not re.search(r'\d+ projects?\b', expected)
     assert ET.fromstring(expected).get('aria-label') in markup, name
