@@ -1,27 +1,100 @@
 {
-  "Verilog-Digital-Logic-Library": "Verilog",
-  "Verilog-Arithmetic-Circuits": "Verilog",
-  "HDLBits-Verilog-Solutions": "Verilog",
-  "Verilog-Sequential-Circuits": "Verilog",
-  "FSM-Design-Collection": "Verilog",
-  "ALU32-RTL-Design": "Verilog",
-  "UART-Controller-RTL": "Verilog",
-  "SPI-I2C-Protocol-Controllers": "Verilog",
-  "Asynchronous-FIFO-Design": "Verilog",
-  "AXI4-Lite-Controller": "Verilog",
-  "SystemVerilog-Fundamentals": "SystemVerilog",
-  "SystemVerilog-OOP-Lab": "SystemVerilog",
-  "SystemVerilog-Assertions": "SystemVerilog",
-  "Constrained-Random-Verification": "SystemVerilog",
-  "Functional-Coverage-Lab": "SystemVerilog",
-  "Dual-Port-RAM-Verification": "SystemVerilog",
-  "UVM-Verification-Lab": "SystemVerilog",
-  "AXI4-Lite-Protocol-Verification": "SystemVerilog",
-  "CMOS-Circuit-Simulation": "SPICE",
-  "Low-Power-RTL-Design": "Verilog",
-  "RTL-Synthesis-Laboratory": "Verilog",
-  "RTL-to-GDSII-OpenLane": "Verilog",
-  "Static-Timing-Analysis-Lab": "Verilog",
-  "RISC-V-Single-Cycle-Processor": "Verilog",
-  "RISC-V-Pipelined-Processor": "Verilog"
+  "ALU32-RTL-Design": {
+    "Verilog": 1305
+  },
+  "Asynchronous-FIFO-Design": {
+    "Verilog": 2219
+  },
+  "AXI4-Lite-Controller": {
+    "Verilog": 2406
+  },
+  "AXI4-Lite-Protocol-Verification": {
+    "SystemVerilog": 8124,
+    "Verilog": 2406
+  },
+  "CircuitSage25": {},
+  "CMOS-Circuit-Simulation": {},
+  "Constrained-Random-Verification": {
+    "SystemVerilog": 4671
+  },
+  "Dual-Port-RAM-Verification": {
+    "SystemVerilog": 2800,
+    "Verilog": 750
+  },
+  "ECE-Engineering-Portfolio": {},
+  "FSM-Design-Collection": {
+    "Verilog": 2835
+  },
+  "Functional-Coverage-Lab": {
+    "SystemVerilog": 4082
+  },
+  "HDLBits-Verilog-Solutions": {
+    "Verilog": 1183
+  },
+  "Low-Power-RTL-Design": {
+    "Verilog": 555
+  },
+  "RISC-V-Pipelined-Processor": {
+    "Assembly": 934,
+    "Makefile": 949,
+    "Python": 7410,
+    "Shell": 1783,
+    "SystemVerilog": 3674,
+    "Verilog": 6785
+  },
+  "RISC-V-Single-Cycle-Processor": {
+    "Assembly": 934,
+    "Makefile": 949,
+    "Python": 7407,
+    "Shell": 1783,
+    "SystemVerilog": 3674,
+    "Verilog": 4932
+  },
+  "RTL-Synthesis-Laboratory": {
+    "Makefile": 734,
+    "Python": 2818,
+    "Shell": 1578,
+    "SystemVerilog": 1344,
+    "Verilog": 1209
+  },
+  "RTL-to-GDSII-OpenLane": {
+    "Verilog": 431
+  },
+  "SPI-I2C-Protocol-Controllers": {
+    "Verilog": 8491
+  },
+  "Static-Timing-Analysis-Lab": {
+    "Makefile": 1270,
+    "Python": 3796,
+    "Shell": 397,
+    "SystemVerilog": 1079,
+    "Tcl": 911,
+    "Verilog": 250
+  },
+  "SystemVerilog-Assertions": {
+    "SystemVerilog": 3857
+  },
+  "SystemVerilog-Fundamentals": {
+    "SystemVerilog": 4515
+  },
+  "SystemVerilog-OOP-Lab": {
+    "SystemVerilog": 4249
+  },
+  "UART-Controller-RTL": {
+    "Verilog": 2948
+  },
+  "UVM-Verification-Lab": {
+    "Forth": 278,
+    "SystemVerilog": 6973,
+    "Verilog": 642
+  },
+  "Verilog-Arithmetic-Circuits": {
+    "Verilog": 2162
+  },
+  "Verilog-Digital-Logic-Library": {
+    "Verilog": 1030
+  },
+  "Verilog-Sequential-Circuits": {
+    "Verilog": 1008
+  }
 }

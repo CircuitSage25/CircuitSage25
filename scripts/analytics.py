@@ -1,13 +1,11 @@
-"""Build the two profile cards with python3 scripts/analytics.py.
+"""Build both profile cards with python3 scripts/analytics.py.
 
-Use --refresh with an authenticated GitHub CLI to update the saved language
-data. Each published design counts once. GitHub's largest language by bytes
-determines the primary language, except for the SPICE lab, where GitHub
-reports no language. Check its actual inverter netlist during refresh.
+Run with --refresh and an authenticated GitHub CLI to update the snapshot.
+Count the bytes GitHub Linguist reports across public, non-fork repositories.
+All languages contribute to the denominator, even when outside the top five.
 """
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import re
@@ -18,7 +16,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "scripts/languages.json"
 OWNER = "CircuitSage25"
-COLORS = {"Verilog": "#e56612", "SystemVerilog": "#3178cf", "SPICE": "#8b68dc"}
+COLORS = ("#f1df5c", "#327dc1", "#9752bf", "#e75531", "#3986a8")
 DOMAINS = (
     ("Digital RTL", "RAM · RISC-V"),
     ("Interfaces", "UART · SPI · AXI4-Lite"),
@@ -32,50 +30,60 @@ def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path], text=True))
 
 
-def read_language(name):
-    url = f"repos/{OWNER}/{name}"
-    languages = api(f"{url}/languages")
-    if name == "CMOS-Circuit-Simulation" and not languages:
-        circuit = api(f"{url}/contents/spice/inverter.cir")
-        if circuit["size"] > 0:
-            return "SPICE"
-    if not languages:
-        raise ValueError(f"GitHub has not classified {name}")
-    return max(languages, key=languages.get)
-
-
 def snapshot(refresh=False):
-    projects = json.loads(SNAPSHOT.read_text())
     if refresh:
-        with ThreadPoolExecutor(4) as pool:
-            projects = dict(zip(projects, pool.map(read_language, projects)))
-    if not projects or not set(projects.values()) <= COLORS.keys():
-        raise ValueError("Check language data and extend the chart palette if needed")
+        repos = {}
+        page = 1
+        while True:
+            entries = api(f"users/{OWNER}/repos?type=owner&per_page=100&page={page}")
+            for repo in entries:
+                if not repo["private"] and not repo["fork"]:
+                    name = repo["name"]
+                    repos[name] = api(f"repos/{OWNER}/{name}/languages")
+            if len(entries) < 100:
+                break
+            page += 1
+    else:
+        repos = json.loads(SNAPSHOT.read_text())
+    if not any(repos.values()) or any(
+        not isinstance(size, int) or size <= 0
+        for languages in repos.values() for size in languages.values()
+    ):
+        raise ValueError("Expected positive GitHub language byte counts")
     if refresh:
-        SNAPSHOT.write_text(json.dumps(projects, indent=2) + "\n")
-    return projects
+        SNAPSHOT.write_text(json.dumps(repos, sort_keys=True, indent=2) + "\n")
+    return repos
+
+
+def ranking(projects):
+    totals = Counter()
+    for languages in projects.values():
+        totals.update(languages)
+    ranked = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+    return ranked[:5], sum(totals.values())
 
 
 def graphic(projects, compact=False):
-    counts = Counter(projects.values()).most_common()
-    total = len(projects)
-    width, height = (420, 392) if compact else (852, 190)
-    second = "0 202" if compact else "432 0"
+    counts, total = ranking(projects)
+    width, height = (420, 442) if compact else (852, 190)
+    second = "0 252" if compact else "432 0"
     summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
-    label = escape("Most Used Languages by primary project language. "
+    rest = total - sum(n for _, n in counts)
+    if rest:
+        summary += f", other languages {rest / total:.1%}"
+    label = escape("Most Used Languages by GitHub language bytes. "
                    + summary + ". Key ECE domains include "
                    + ", ".join(name for name, _ in DOMAINS) + ".")
     bars, rows = [], []
     offset = 0
     for i, (name, n) in enumerate(counts):
-        color = COLORS[name]
+        color = COLORS[i]
         x = 26 + 368 * offset / total
         bars.append(f'    <rect x="{x:.2f}" y="60" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
         offset += n
-        # Use a single legend column on phones to keep long names readable.
-        column, row = (0, i) if compact else divmod(i, 2)
-        left, right = (26, 394) if compact else ((26, 219), (249, 394))[column]
-        y = 104 + row * 29 if compact else 111 + row * 40
+        column, row = (0, i) if compact else divmod(i, 3)
+        left, right = (26, 394) if compact else ((26, 221), (248, 394))[column]
+        y = 102 + row * 29 if compact else 101 + row * 32
         rows.append(f'    <circle cx="{left+6}" cy="{y-5}" r="6" fill="{color}"/>'
                     f'<text x="{left+21}" y="{y}">{escape(name)}</text>'
                     f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
@@ -104,9 +112,10 @@ def graphic(projects, compact=False):
   <clipPath id="track"><rect x="26" y="60" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
 <g font-size="17">
-  <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
+  <rect class="card" x="0.5" y="0.5" width="419" height="{239 if compact else 189}" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
   <g clip-path="url(#track)">
+    <rect x="26" y="60" width="368" height="11" fill="#737e8d"/>
 {chr(10).join(bars)}
   </g>
   <g font-size="{17 if compact else 16}">
@@ -124,7 +133,7 @@ def graphic(projects, compact=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh", action="store_true", help="query GitHub for the projects in languages.json")
+    parser.add_argument("--refresh", action="store_true", help="refresh language bytes for owned public repositories")
     projects = snapshot(parser.parse_args().refresh)
     desktop = graphic(projects)
     label = ET.fromstring(desktop).get("aria-label")
