@@ -47,9 +47,11 @@ analytics_section = markup.split('## Portfolio analytics', 1)[1].split('## ', 1)
 assert 'Python' not in analytics_section and 'SPICE' not in analytics_section
 print('PASS project byte totals', total, [(lang, f'{n/total:.1%}') for lang, n in top])
 assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
-for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
+for compact, name in ((False, 'portfolio-analytics.svg'), (True, 'portfolio-analytics-mobile.svg')):
     expected = graphic(projects, compact=compact)
     assert 'Python' not in expected and 'SPICE' not in expected
+    assert 'source size' not in expected.lower() and 'source bytes' not in expected.lower()
+    assert f'"assets/{name}"' in analytics_section
     assert (Path('assets') / name).read_text() == expected, name
     labels = [node.text for node in ET.fromstring(expected).findall('.//{*}text')]
     assert labels[:5] == ['Most Used Languages'] + [

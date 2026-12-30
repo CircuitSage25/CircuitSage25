@@ -93,7 +93,7 @@ def graphic(projects, compact=False):
     width, height = (420, 392) if compact else (852, 190)
     second = "0 202" if compact else "432 0"
     summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
-    label = escape("Most Used Languages by HDL source bytes across public ECE projects. "
+    label = escape("Most Used Languages. "
                    + summary + ". Key ECE domains include "
                    + ", ".join(name for name, _ in DOMAINS) + ".")
     bars, rows = [], []
@@ -159,12 +159,12 @@ if __name__ == "__main__":
     label = ET.fromstring(desktop).get("aria-label")
     readme = ROOT / "README.md"
     markup, replacements = re.subn(
-        r'<img src="assets/analytics\.svg" alt="[^"]*"',
-        f'<img src="assets/analytics.svg" alt="{escape(label)}"',
+        r'<img src="assets/portfolio-analytics\.svg" alt="[^"]*"',
+        f'<img src="assets/portfolio-analytics.svg" alt="{escape(label)}"',
         readme.read_text(),
     )
     if replacements != 1:
         raise ValueError("Expected one desktop analytics image in README.md")
-    (ROOT / "assets/analytics.svg").write_text(desktop)
-    (ROOT / "assets/analytics-mobile.svg").write_text(graphic(projects, compact=True))
+    (ROOT / "assets/portfolio-analytics.svg").write_text(desktop)
+    (ROOT / "assets/portfolio-analytics-mobile.svg").write_text(graphic(projects, compact=True))
     readme.write_text(markup)
