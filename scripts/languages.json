@@ -18,5 +18,10 @@
   "UVM-Verification-Lab": "SystemVerilog",
   "AXI4-Lite-Protocol-Verification": "SystemVerilog",
   "CMOS-Circuit-Simulation": "SPICE",
-  "Low-Power-RTL-Design": "Verilog"
+  "Low-Power-RTL-Design": "Verilog",
+  "RTL-Synthesis-Laboratory": "Verilog",
+  "RTL-to-GDSII-OpenLane": "Verilog",
+  "Static-Timing-Analysis-Lab": "Verilog",
+  "RISC-V-Single-Cycle-Processor": "Verilog",
+  "RISC-V-Pipelined-Processor": "Verilog"
 }

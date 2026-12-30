@@ -2,7 +2,7 @@
 
 **Electronics and Communication Engineering** · B.Tech student at **IIIT Una**
 
-I design digital hardware in Verilog and verify it with SystemVerilog and UVM. My projects cover arithmetic units, memories, serial interfaces and AXI4-Lite peripherals. I also study switching activity in RTL and the effects of load capacitance on CMOS inverter delay.
+I design digital hardware in Verilog and verify it with SystemVerilog and UVM. My work spans memories, serial interfaces, AXI4-Lite and [RISC-V processors](https://github.com/CircuitSage25/RISC-V-Pipelined-Processor). I also study CMOS switching and take small RTL designs through [layout on SKY130](https://github.com/CircuitSage25/RTL-to-GDSII-OpenLane).
 
 [**Engineering portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Verification reports](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md) · [Project roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
@@ -26,6 +26,7 @@ I design digital hardware in Verilog and verify it with SystemVerilog and UVM. M
 - **Icarus Verilog and Verilator** run RTL simulations and self-checking testbenches.
 - **GTKWave** displays signal timing and bus transactions for debugging.
 - **Yosys** synthesizes RTL into logic netlists for structural checks and simulation.
+- **OpenSTA** checks setup and hold timing. **OpenLane** runs placement, routing and layout checks.
 - **ngspice** models transistor circuits for DC and transient analysis.
 - **Python and GitHub Actions** automate regression tests, measurements and reports.
 
@@ -33,7 +34,7 @@ I design digital hardware in Verilog and verify it with SystemVerilog and UVM. M
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="Most Used Languages by primary project language. Verilog 55.0%, SystemVerilog 40.0%, SPICE 5.0%. Key ECE domains include Digital logic and RTL, Serial links, SoC interfaces, CMOS simulation, Design verification.">
+  <img src="assets/analytics.svg" alt="Most Used Languages by primary project language. Verilog 64.0%, SystemVerilog 32.0%, SPICE 4.0%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
 </picture>
 
 ## 🌐 Connect With Me

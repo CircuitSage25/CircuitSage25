@@ -20,9 +20,9 @@ SNAPSHOT = ROOT / "scripts/languages.json"
 OWNER = "CircuitSage25"
 COLORS = {"Verilog": "#e56612", "SystemVerilog": "#3178cf", "SPICE": "#8b68dc"}
 DOMAINS = (
-    ("Digital logic and RTL", "RAM · Low power"),
-    ("Serial links", "UART · SPI · I²C"),
-    ("SoC interfaces", "AXI4-Lite · CDC"),
+    ("Digital RTL", "RAM · RISC-V"),
+    ("Interfaces", "UART · SPI · AXI4-Lite"),
+    ("Physical design", "SKY130 · STA"),
     ("CMOS simulation", "Noise · Delay"),
     ("Design verification", "UVM · SVA"),
 )
