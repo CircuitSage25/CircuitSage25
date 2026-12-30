@@ -1,10 +1,10 @@
 """Build the profile cards from measured source bytes in public ECE projects.
 
 Run python3 scripts/analytics.py --refresh with an authenticated GitHub CLI.
-Read default-branch Git trees directly so testbenches, Python scripts and
-SPICE netlists count even when excluded from GitHub's primary-language label.
-Profile and portfolio maintenance code, vendor files and build outputs are
-excluded. A source file contributes once in each project that uses it.
+Measure Verilog and SystemVerilog designs and testbenches plus SPICE
+netlists in default-branch Git trees. Exclude automation, portfolio
+maintenance code, vendor files and build outputs. A source file contributes
+once in each project that uses it.
 """
 import argparse
 from collections import Counter
@@ -21,7 +21,6 @@ OWNER = "CircuitSage25"
 LANGUAGES = {
     "Verilog": ("#f1df5c", {".v", ".vh"}),
     "SystemVerilog": ("#327dc1", {".sv", ".svh"}),
-    "Python": ("#9c65d8", {".py"}),
     "SPICE": ("#f07048", {".cir", ".sp", ".spi", ".spice"}),
 }
 SKIP = {"vendor", "third_party", "build", "results", "evidence", "generated", ".venv"}
@@ -88,16 +87,15 @@ def ranking(projects):
         totals.update(sizes)
     if not all(totals[name] for name in LANGUAGES):
         raise ValueError("Every listed language must have measured source bytes")
-    return [(name, totals[name]) for name in LANGUAGES], sum(totals.values())
+    return totals.most_common(), sum(totals.values())
 
 
 def graphic(projects, compact=False):
     counts, total = ranking(projects)
-    extra = 30 if compact else 0
-    width, height = (420, 422) if compact else (852, 190)
-    second = "0 232" if compact else "432 0"
+    width, height = (420, 392) if compact else (852, 190)
+    second = "0 202" if compact else "432 0"
     summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
-    label = escape("Most Used Languages by source bytes in four languages across public ECE projects. "
+    label = escape("Most Used Languages by HDL and SPICE source bytes across public ECE projects. "
                    + summary + ". Key ECE domains include "
                    + ", ".join(name for name, _ in DOMAINS) + ".")
     bars, rows = [], []
@@ -105,11 +103,10 @@ def graphic(projects, compact=False):
     for i, (name, n) in enumerate(counts):
         color = LANGUAGES[name][0]
         x = 26 + 368 * offset / total
-        bars.append(f'    <rect x="{x:.2f}" y="60" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
+        bars.append(f'    <rect x="{x:.2f}" y="77" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
         offset += n
-        column, row = (0, i) if compact else divmod(i, 2)
-        left, right = (26, 394) if compact else ((26, 223), (245, 394))[column]
-        y = 103 + row * 30 if compact else 111 + row * 40
+        left, right = 26, 394
+        y = 115 + i * 26
         rows.append(f'    <circle cx="{left+6}" cy="{y-5}" r="6" fill="{color}"/>'
                     f'<text x="{left+21}" y="{y}">{escape(name)}</text>'
                     f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
@@ -135,15 +132,16 @@ def graphic(projects, compact=False):
   }}
 </style>
 <defs>
-  <clipPath id="track"><rect x="26" y="60" width="368" height="11" rx="5.5"/></clipPath>
+  <clipPath id="track"><rect x="26" y="77" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
 <g font-size="17">
-  <rect class="card" x="0.5" y="0.5" width="419" height="{189 + extra}" rx="10"/>
+  <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
+  <text class="muted" x="26" y="61" font-size="15">HDL and SPICE by source size</text>
   <g clip-path="url(#track)">
 {chr(10).join(bars)}
   </g>
-  <g font-size="{17 if compact else 16}">
+  <g>
 {chr(10).join(rows)}
   </g>
   <g transform="translate({second})">

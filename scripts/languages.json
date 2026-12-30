@@ -1,120 +1,95 @@
 {
   "ALU32-RTL-Design": {
-    "Python": 15162,
     "SystemVerilog": 3018,
     "Verilog": 3178
   },
   "AXI4-Lite-Controller": {
-    "Python": 14723,
     "SystemVerilog": 3934,
     "Verilog": 4942
   },
   "AXI4-Lite-Protocol-Verification": {
-    "Python": 7990,
     "SystemVerilog": 8124,
     "Verilog": 2406
   },
   "Asynchronous-FIFO-Design": {
-    "Python": 14706,
     "SystemVerilog": 3190,
     "Verilog": 4237
   },
   "CMOS-Circuit-Simulation": {
-    "Python": 6441,
     "SPICE": 1883
   },
   "Constrained-Random-Verification": {
-    "Python": 8738,
     "SystemVerilog": 4671
   },
   "Dual-Port-RAM-Verification": {
-    "Python": 8381,
     "SystemVerilog": 2800,
     "Verilog": 750
   },
   "FSM-Design-Collection": {
-    "Python": 13028,
     "SystemVerilog": 2676,
     "Verilog": 2835
   },
   "Functional-Coverage-Lab": {
-    "Python": 8882,
     "SystemVerilog": 4082
   },
   "HDLBits-Verilog-Solutions": {
-    "Python": 12941,
     "SystemVerilog": 1706,
     "Verilog": 1183
   },
   "Low-Power-RTL-Design": {
-    "Python": 8949,
     "SystemVerilog": 3355,
     "Verilog": 555
   },
   "RISC-V-Pipelined-Processor": {
-    "Python": 7410,
     "SystemVerilog": 3674,
     "Verilog": 6823
   },
   "RISC-V-Single-Cycle-Processor": {
-    "Python": 7407,
     "SystemVerilog": 3674,
     "Verilog": 4970
   },
   "RTL-Synthesis-Laboratory": {
-    "Python": 2818,
     "SystemVerilog": 1344,
     "Verilog": 1209
   },
   "RTL-to-GDSII-OpenLane": {
-    "Python": 4684,
     "SystemVerilog": 1136,
     "Verilog": 431
   },
   "SPI-I2C-Protocol-Controllers": {
-    "Python": 15577,
     "SystemVerilog": 8221,
     "Verilog": 10593
   },
   "Static-Timing-Analysis-Lab": {
-    "Python": 4077,
     "SystemVerilog": 1079,
     "Verilog": 250
   },
   "SystemVerilog-Assertions": {
-    "Python": 8174,
     "SystemVerilog": 3857
   },
   "SystemVerilog-Fundamentals": {
-    "Python": 8069,
     "SystemVerilog": 4515
   },
   "SystemVerilog-OOP-Lab": {
-    "Python": 8059,
     "SystemVerilog": 4249
   },
   "UART-Controller-RTL": {
-    "Python": 14750,
     "SystemVerilog": 2775,
     "Verilog": 4956
   },
   "UVM-Verification-Lab": {
-    "Python": 8874,
     "SystemVerilog": 6973,
     "Verilog": 642
   },
   "Verilog-Arithmetic-Circuits": {
-    "Python": 13031,
     "SystemVerilog": 1491,
     "Verilog": 2162
   },
   "Verilog-Digital-Logic-Library": {
-    "Python": 13038,
     "SystemVerilog": 1623,
     "Verilog": 1030
   },
   "Verilog-Sequential-Circuits": {
-    "Python": 13005,
     "SystemVerilog": 2250,
     "Verilog": 1008
   }

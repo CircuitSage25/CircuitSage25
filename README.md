@@ -1,4 +1,4 @@
-![Lawish Bhatia · Verilog, RTL design and verification · CircuitSage25](assets/header.svg)
+![Lawish Bhatia · Verilog, SystemVerilog and UVM · CircuitSage25](assets/header.svg)
 
 **Electronics and Communication Engineering** · B.Tech student at **IIIT Una**
 
@@ -6,8 +6,8 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 
 [**Engineering portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Verification reports](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md) · [Project roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
-**Languages**<br>
-[![Verilog](assets/badges/verilog.svg)](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/rtl/design.v) [![SystemVerilog](assets/badges/systemverilog.svg)](https://github.com/CircuitSage25/SystemVerilog-Fundamentals/blob/main/tb/bench.sv) [![Python](assets/badges/python.svg)](https://github.com/CircuitSage25/Low-Power-RTL-Design/blob/main/scripts/verify.py) [![SPICE](assets/badges/spice.svg)](https://github.com/CircuitSage25/CMOS-Circuit-Simulation/blob/main/spice/inverter.cir)
+**Primary languages**<br>
+[![Verilog](assets/badges/verilog.svg)](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/rtl/design.v) [![SystemVerilog](assets/badges/systemverilog.svg)](https://github.com/CircuitSage25/SystemVerilog-Fundamentals/blob/main/tb/bench.sv)
 
 **Hardware / VLSI**<br>
 [![Digital Design](assets/badges/digital-design.svg)](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) [![RTL Design](assets/badges/rtl-design.svg)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) [![FSM](assets/badges/fsm.svg)](https://github.com/CircuitSage25/FSM-Design-Collection) [![FPGA roadmap](assets/badges/fpga.svg)](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md#fpga)
@@ -19,7 +19,7 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 [![Icarus Verilog](assets/badges/icarus.svg)](https://github.com/CircuitSage25/Dual-Port-RAM-Verification) [![Verilator](assets/badges/verilator.svg)](https://github.com/CircuitSage25/AXI4-Lite-Protocol-Verification) [![GTKWave](assets/badges/gtkwave.svg)](https://github.com/CircuitSage25/ALU32-RTL-Design/blob/main/results/gtkwave.png)
 
 **Synthesis and analysis**<br>
-[![Yosys](assets/badges/yosys.svg)](https://github.com/CircuitSage25/Low-Power-RTL-Design/blob/main/results/synthesis.txt) [![ngspice](assets/badges/ngspice.svg)](https://github.com/CircuitSage25/CMOS-Circuit-Simulation) [![Matplotlib](assets/badges/matplotlib.svg)](https://github.com/CircuitSage25/CMOS-Circuit-Simulation/blob/main/scripts/plot.py)
+[![Yosys](assets/badges/yosys.svg)](https://github.com/CircuitSage25/Low-Power-RTL-Design/blob/main/results/synthesis.txt) [![OpenSTA](assets/badges/opensta.svg)](https://github.com/CircuitSage25/Static-Timing-Analysis-Lab) [![OpenLane](assets/badges/openlane.svg)](https://github.com/CircuitSage25/RTL-to-GDSII-OpenLane) [![ngspice](assets/badges/ngspice.svg)](https://github.com/CircuitSage25/CMOS-Circuit-Simulation)
 
 ## Engineering tools
 
@@ -28,13 +28,12 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 - **Yosys** synthesizes RTL into logic netlists for structural checks and simulation.
 - **OpenSTA** checks setup and hold timing. **OpenLane** runs placement, routing and layout checks.
 - **ngspice** models transistor circuits for DC and transient analysis.
-- **Python and GitHub Actions** automate regression tests, measurements and reports.
 
 ## Portfolio analytics
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="Most Used Languages by source bytes in four languages across public ECE projects. Verilog 13.9%, SystemVerilog 21.7%, Python 63.9%, SPICE 0.5%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
+  <img src="assets/analytics.svg" alt="Most Used Languages by HDL and SPICE source bytes across public ECE projects. SystemVerilog 60.1%, Verilog 38.6%, SPICE 1.3%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
 </picture>
 
 ## 🌐 Connect With Me

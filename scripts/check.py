@@ -23,7 +23,7 @@ markup = Path('README.md').read_text()
 for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
     ET.parse(asset)
 projects = snapshot()
-# The chart includes support files but excludes generated copies and symlinks.
+# Only HDL and SPICE sources count. Ignore automation, build products and symlinks.
 sample = {"truncated": False, "tree": [
     {"path": path, "size": size, "mode": "100644", "type": "blob"}
     for path, size in [("rtl/core.v", 110), ("rtl/constants.vh", 5), ("tb/check.sv", 39),
@@ -38,8 +38,11 @@ except ValueError:
 else:
     raise AssertionError("Incomplete repository trees must be rejected")
 assert ranking({"sample": source_sizes(sample)}) == (
-    [("Verilog", 115), ("SystemVerilog", 39), ("Python", 37), ("SPICE", 9)], 200)
+    [("Verilog", 115), ("SystemVerilog", 39), ("SPICE", 9)], 163)
 top, total = ranking(projects)
+assert {lang for lang, _ in top} == {"Verilog", "SystemVerilog", "SPICE"}
+assert top == sorted(top, key=lambda pair: pair[1], reverse=True)
+assert "Python" not in markup and "/scripts/" not in markup
 print('PASS project byte totals', total, [(lang, f'{n/total:.1%}') for lang, n in top])
 assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
 for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
@@ -52,11 +55,11 @@ for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
 print('PASS desktop and mobile analytics match the README and domain list')
 
 groups = {
-    'Languages': ['Verilog', 'SystemVerilog', 'Python', 'SPICE'],
+    'Primary languages': ['Verilog', 'SystemVerilog'],
     'Hardware / VLSI': ['Digital Design', 'RTL Design', 'FSM', 'FPGA roadmap'],
     'Verification': ['UVM', 'SVA', 'Functional Coverage'],
     'Simulation and debugging': ['Icarus Verilog', 'Verilator', 'GTKWave'],
-    'Synthesis and analysis': ['Yosys', 'ngspice', 'Matplotlib'],
+    'Synthesis and analysis': ['Yosys', 'OpenSTA', 'OpenLane', 'ngspice'],
 }
 rows = re.findall(r'^\*\*(.+?)\*\*<br>\n(.+)$', markup, re.M)
 assert [heading for heading, _ in rows] == list(groups)
