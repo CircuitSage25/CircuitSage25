@@ -7,7 +7,7 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 [**Engineering portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Verification reports](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md) · [Project roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
 **Primary languages**<br>
-[![Verilog](assets/badges/verilog.svg)](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/rtl/design.v) [![SystemVerilog](assets/badges/systemverilog.svg)](https://github.com/CircuitSage25/SystemVerilog-Fundamentals/blob/main/tb/bench.sv)
+[![Verilog](assets/badges/verilog.svg)](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/rtl/design.v) [![SystemVerilog](assets/badges/systemverilog.svg)](https://github.com/CircuitSage25/SystemVerilog-Fundamentals/blob/main/tb/bench.sv) [![Python](assets/badges/python.svg)](https://github.com/CircuitSage25/Low-Power-RTL-Design) [![SPICE](assets/badges/spice.svg)](https://github.com/CircuitSage25/CMOS-Circuit-Simulation/blob/main/spice/inverter.cir)
 
 **Hardware / VLSI**<br>
 [![Digital Design](assets/badges/digital-design.svg)](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) [![RTL Design](assets/badges/rtl-design.svg)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) [![FSM](assets/badges/fsm.svg)](https://github.com/CircuitSage25/FSM-Design-Collection) [![FPGA roadmap](assets/badges/fpga.svg)](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md#fpga)
@@ -33,7 +33,7 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/analytics-mobile.svg">
-  <img src="assets/analytics.svg" alt="Most Used Languages by HDL and SPICE source bytes across public ECE projects. SystemVerilog 60.1%, Verilog 38.6%, SPICE 1.3%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
+  <img src="assets/analytics.svg" alt="Most Used Languages by HDL source bytes across public ECE projects. SystemVerilog 60.9%, Verilog 39.1%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
 </picture>
 
 ## 🌐 Connect With Me

@@ -1,10 +1,9 @@
 """Build the profile cards from measured source bytes in public ECE projects.
 
 Run python3 scripts/analytics.py --refresh with an authenticated GitHub CLI.
-Measure Verilog and SystemVerilog designs and testbenches plus SPICE
-netlists in default-branch Git trees. Exclude automation, portfolio
-maintenance code, vendor files and build outputs. A source file contributes
-once in each project that uses it.
+Measure only Verilog and SystemVerilog designs and testbenches in
+default-branch Git trees. Skip vendor files and build outputs. A source
+file contributes once in each project that uses it.
 """
 import argparse
 from collections import Counter
@@ -21,7 +20,6 @@ OWNER = "CircuitSage25"
 LANGUAGES = {
     "Verilog": ("#f1df5c", {".v", ".vh"}),
     "SystemVerilog": ("#327dc1", {".sv", ".svh"}),
-    "SPICE": ("#f07048", {".cir", ".sp", ".spi", ".spice"}),
 }
 SKIP = {"vendor", "third_party", "build", "results", "evidence", "generated", ".venv"}
 INDEXES = {OWNER, "ECE-Engineering-Portfolio"}
@@ -95,7 +93,7 @@ def graphic(projects, compact=False):
     width, height = (420, 392) if compact else (852, 190)
     second = "0 202" if compact else "432 0"
     summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
-    label = escape("Most Used Languages by HDL and SPICE source bytes across public ECE projects. "
+    label = escape("Most Used Languages by HDL source bytes across public ECE projects. "
                    + summary + ". Key ECE domains include "
                    + ", ".join(name for name, _ in DOMAINS) + ".")
     bars, rows = [], []
@@ -103,10 +101,10 @@ def graphic(projects, compact=False):
     for i, (name, n) in enumerate(counts):
         color = LANGUAGES[name][0]
         x = 26 + 368 * offset / total
-        bars.append(f'    <rect x="{x:.2f}" y="77" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
+        bars.append(f'    <rect x="{x:.2f}" y="61" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
         offset += n
         left, right = 26, 394
-        y = 115 + i * 26
+        y = 111 + i * 40
         rows.append(f'    <circle cx="{left+6}" cy="{y-5}" r="6" fill="{color}"/>'
                     f'<text x="{left+21}" y="{y}">{escape(name)}</text>'
                     f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
@@ -132,12 +130,11 @@ def graphic(projects, compact=False):
   }}
 </style>
 <defs>
-  <clipPath id="track"><rect x="26" y="77" width="368" height="11" rx="5.5"/></clipPath>
+  <clipPath id="track"><rect x="26" y="61" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
 <g font-size="17">
   <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
-  <text class="muted" x="26" y="61" font-size="15">HDL and SPICE by source size</text>
   <g clip-path="url(#track)">
 {chr(10).join(bars)}
   </g>

@@ -23,7 +23,7 @@ markup = Path('README.md').read_text()
 for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
     ET.parse(asset)
 projects = snapshot()
-# Only HDL and SPICE sources count. Ignore automation, build products and symlinks.
+# Count HDL only. Exclude automation, SPICE, build products and symlinks.
 sample = {"truncated": False, "tree": [
     {"path": path, "size": size, "mode": "100644", "type": "blob"}
     for path, size in [("rtl/core.v", 110), ("rtl/constants.vh", 5), ("tb/check.sv", 39),
@@ -38,24 +38,30 @@ except ValueError:
 else:
     raise AssertionError("Incomplete repository trees must be rejected")
 assert ranking({"sample": source_sizes(sample)}) == (
-    [("Verilog", 115), ("SystemVerilog", 39), ("SPICE", 9)], 163)
+    [("Verilog", 115), ("SystemVerilog", 39)], 154)
 top, total = ranking(projects)
-assert {lang for lang, _ in top} == {"Verilog", "SystemVerilog", "SPICE"}
+assert {lang for lang, _ in top} == {"Verilog", "SystemVerilog"}
 assert top == sorted(top, key=lambda pair: pair[1], reverse=True)
-assert "Python" not in markup and "/scripts/" not in markup
+assert "/scripts/" not in markup
+analytics_section = markup.split('## Portfolio analytics', 1)[1].split('## ', 1)[0]
+assert 'Python' not in analytics_section and 'SPICE' not in analytics_section
 print('PASS project byte totals', total, [(lang, f'{n/total:.1%}') for lang, n in top])
 assert 'HDL file counts' not in markup and 'HDL file breakdown' not in markup
 for compact, name in ((False, 'analytics.svg'), (True, 'analytics-mobile.svg')):
     expected = graphic(projects, compact=compact)
+    assert 'Python' not in expected and 'SPICE' not in expected
     assert (Path('assets') / name).read_text() == expected, name
     labels = [node.text for node in ET.fromstring(expected).findall('.//{*}text')]
+    assert labels[:5] == ['Most Used Languages'] + [
+        value for lang, n in top for value in (lang, f'{n/total:.1%}')
+    ]
     assert [s for s in labels if s.endswith('%')] == [f'{n/total:.1%}' for _, n in top]
     assert not re.search(r'\d+ projects?\b', expected)
     assert ET.fromstring(expected).get('aria-label') in markup, name
 print('PASS desktop and mobile analytics match the README and domain list')
 
 groups = {
-    'Primary languages': ['Verilog', 'SystemVerilog'],
+    'Primary languages': ['Verilog', 'SystemVerilog', 'Python', 'SPICE'],
     'Hardware / VLSI': ['Digital Design', 'RTL Design', 'FSM', 'FPGA roadmap'],
     'Verification': ['UVM', 'SVA', 'Functional Coverage'],
     'Simulation and debugging': ['Icarus Verilog', 'Verilator', 'GTKWave'],

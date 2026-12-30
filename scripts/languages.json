@@ -15,9 +15,7 @@
     "SystemVerilog": 3190,
     "Verilog": 4237
   },
-  "CMOS-Circuit-Simulation": {
-    "SPICE": 1883
-  },
+  "CMOS-Circuit-Simulation": {},
   "Constrained-Random-Verification": {
     "SystemVerilog": 4671
   },
