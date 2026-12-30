@@ -2,7 +2,7 @@
 
 **Electronics and Communication Engineering** · B.Tech student at **IIIT Una**
 
-I design digital hardware in Verilog and verify it with SystemVerilog and UVM. My work spans memories, serial interfaces, AXI4-Lite and [RISC-V processors](https://github.com/CircuitSage25/RISC-V-Pipelined-Processor). I also study CMOS switching and take small RTL designs through [layout on SKY130](https://github.com/CircuitSage25/RTL-to-GDSII-OpenLane).
+I’m interested in VLSI, digital design and computer architecture. I enjoy designing hardware in Verilog, verifying it with SystemVerilog and UVM, and exploring how design choices affect timing, area and power.
 
 [**Engineering portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Verification reports](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md) · [Project roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 

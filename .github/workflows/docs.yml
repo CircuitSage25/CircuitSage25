@@ -1,5 +1,5 @@
 name: Portfolio consistency
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -9,3 +9,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/check.py | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
+      - name: Collect current language totals from public repositories
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/analytics.py --refresh
+          python3 scripts/check.py
+          echo "LANGUAGE-DATA $(jq -c . scripts/languages.json)"
