@@ -24,7 +24,7 @@ LANGUAGES = {
 SKIP = {"vendor", "third_party", "build", "results", "evidence", "generated", ".venv"}
 INDEXES = {OWNER, "ECE-Engineering-Portfolio"}
 DOMAINS = (
-    ("Digital RTL", "RAM · RISC-V"),
+    ("Digital RTL", "FPGA · RISC-V"),
     ("Interfaces", "UART · SPI · AXI4-Lite"),
     ("Physical design", "SKY130 · STA"),
     ("CMOS simulation", "Noise · Delay"),

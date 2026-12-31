@@ -10,7 +10,7 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 [![Verilog](assets/badges/verilog.svg)](https://github.com/CircuitSage25/Verilog-Arithmetic-Circuits/blob/main/rtl/design.v) [![SystemVerilog](assets/badges/systemverilog.svg)](https://github.com/CircuitSage25/SystemVerilog-Fundamentals/blob/main/tb/bench.sv) [![Python](assets/badges/python.svg)](https://github.com/CircuitSage25/Low-Power-RTL-Design) [![SPICE](assets/badges/spice.svg)](https://github.com/CircuitSage25/CMOS-Circuit-Simulation/blob/main/spice/inverter.cir)
 
 **Hardware / VLSI**<br>
-[![Digital Design](assets/badges/digital-design.svg)](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) [![RTL Design](assets/badges/rtl-design.svg)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) [![FSM](assets/badges/fsm.svg)](https://github.com/CircuitSage25/FSM-Design-Collection) [![FPGA roadmap](assets/badges/fpga.svg)](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md#fpga)
+[![Digital Design](assets/badges/digital-design.svg)](https://github.com/CircuitSage25/Verilog-Digital-Logic-Library) [![RTL Design](assets/badges/rtl-design.svg)](https://github.com/CircuitSage25/Verilog-Sequential-Circuits) [![FSM](assets/badges/fsm.svg)](https://github.com/CircuitSage25/FSM-Design-Collection) [![FPGA](assets/badges/fpga.svg)](https://github.com/CircuitSage25/FPGA-Digital-System-Design)
 
 **Verification**<br>
 [![UVM](assets/badges/uvm.svg)](https://github.com/CircuitSage25/UVM-Verification-Lab) [![SVA](assets/badges/sva.svg)](https://github.com/CircuitSage25/SystemVerilog-Assertions/blob/main/tb/bench.sv) [![Functional Coverage](assets/badges/coverage.svg)](https://github.com/CircuitSage25/Functional-Coverage-Lab)
@@ -28,12 +28,13 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 - **Yosys** synthesizes RTL into logic netlists for structural checks and simulation.
 - **OpenSTA** checks setup and hold timing. **OpenLane** runs placement, routing and layout checks.
 - **ngspice** models transistor circuits for DC and transient analysis.
+- **nextpnr** places and routes FPGA designs. **simavr** runs AVR firmware and records pin transitions.
 
 ## Portfolio analytics
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/portfolio-analytics-mobile.svg">
-  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 60.9%, Verilog 39.1%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
+  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 55.2%, Verilog 44.8%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
 </picture>
 
 ## 🌐 Connect With Me

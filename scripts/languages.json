@@ -1,4 +1,8 @@
 {
+  "AES128-Hardware-Accelerator": {
+    "SystemVerilog": 1412,
+    "Verilog": 12541
+  },
   "ALU32-RTL-Design": {
     "SystemVerilog": 3018,
     "Verilog": 3178
@@ -15,13 +19,26 @@
     "SystemVerilog": 3190,
     "Verilog": 4237
   },
+  "Branch-Prediction-Architecture": {
+    "SystemVerilog": 1513,
+    "Verilog": 1895
+  },
   "CMOS-Circuit-Simulation": {},
+  "Cache-Memory-Simulator": {
+    "SystemVerilog": 1428,
+    "Verilog": 2397
+  },
   "Constrained-Random-Verification": {
     "SystemVerilog": 4671
   },
   "Dual-Port-RAM-Verification": {
     "SystemVerilog": 2800,
     "Verilog": 750
+  },
+  "Embedded-C-Programming-Lab": {},
+  "FPGA-Digital-System-Design": {
+    "SystemVerilog": 2582,
+    "Verilog": 3215
   },
   "FSM-Design-Collection": {
     "SystemVerilog": 2676,

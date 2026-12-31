@@ -64,7 +64,7 @@ print('PASS desktop and mobile analytics match the README and domain list')
 
 groups = {
     'Primary languages': ['Verilog', 'SystemVerilog', 'Python', 'SPICE'],
-    'Hardware / VLSI': ['Digital Design', 'RTL Design', 'FSM', 'FPGA roadmap'],
+    'Hardware / VLSI': ['Digital Design', 'RTL Design', 'FSM', 'FPGA'],
     'Verification': ['UVM', 'SVA', 'Functional Coverage'],
     'Simulation and debugging': ['Icarus Verilog', 'Verilator', 'GTKWave'],
     'Synthesis and analysis': ['Yosys', 'OpenSTA', 'OpenLane', 'ngspice'],
