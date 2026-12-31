@@ -34,7 +34,7 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/portfolio-analytics-mobile.svg">
-  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 55.2%, Verilog 44.8%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
+  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 55.6%, Verilog 44.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
 </picture>
 
 ## 🌐 Connect With Me

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages. SystemVerilog 55.2%, Verilog 44.8%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification."
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages. SystemVerilog 55.6%, Verilog 44.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification."
   width="420" height="392" viewBox="0 0 420 392">
-<title>Most Used Languages. SystemVerilog 55.2%, Verilog 44.8%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.</title>
+<title>Most Used Languages. SystemVerilog 55.6%, Verilog 44.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.</title>
 <style>
   .card { fill:#ffffff; stroke:#d0d7de }
   .title { font-weight:700; font-size:22px; fill:#2069cb }
@@ -20,12 +20,12 @@
   <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
   <g clip-path="url(#track)">
-    <rect x="26.00" y="61" width="203.05" height="11" fill="#327dc1"/>
-    <rect x="229.05" y="61" width="164.95" height="11" fill="#f1df5c"/>
+    <rect x="26.00" y="61" width="204.71" height="11" fill="#327dc1"/>
+    <rect x="230.71" y="61" width="163.29" height="11" fill="#f1df5c"/>
   </g>
   <g>
-    <circle cx="32" cy="106" r="6" fill="#327dc1"/><text x="47" y="111">SystemVerilog</text><text x="394" y="111" text-anchor="end" class="muted">55.2%</text>
-    <circle cx="32" cy="146" r="6" fill="#f1df5c"/><text x="47" y="151">Verilog</text><text x="394" y="151" text-anchor="end" class="muted">44.8%</text>
+    <circle cx="32" cy="106" r="6" fill="#327dc1"/><text x="47" y="111">SystemVerilog</text><text x="394" y="111" text-anchor="end" class="muted">55.6%</text>
+    <circle cx="32" cy="146" r="6" fill="#f1df5c"/><text x="47" y="151">Verilog</text><text x="394" y="151" text-anchor="end" class="muted">44.4%</text>
   </g>
   <g transform="translate(0 202)">
     <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
