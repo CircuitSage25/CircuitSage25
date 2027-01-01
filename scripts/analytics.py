@@ -1,9 +1,11 @@
 """Build the profile cards from measured source bytes in public ECE projects.
 
 Run python3 scripts/analytics.py --refresh with an authenticated GitHub CLI.
-Measure only Verilog and SystemVerilog designs and testbenches in
-default-branch Git trees. Skip vendor files and build outputs. A source
-file contributes once in each project that uses it.
+Measure authored designs, firmware and verification code in the five
+portfolio languages on public default branches. Count Arduino .ino as
+C++, C headers as C and processor test programs as Assembly. Skip build
+outputs, vendored code and automation. A file contributes once per project.
+The percentages describe these five languages, including test harnesses.
 """
 import argparse
 from collections import Counter
@@ -18,10 +20,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "scripts/languages.json"
 OWNER = "CircuitSage25"
 LANGUAGES = {
+    "C": ("#28a489", {".c", ".h"}),
+    "C++": ("#ef527e", {".cpp", ".cc", ".cxx", ".hpp", ".ino"}),
+    "Assembly": ("#e67d32", {".asm", ".s"}),
     "Verilog": ("#f1df5c", {".v", ".vh"}),
     "SystemVerilog": ("#327dc1", {".sv", ".svh"}),
 }
-SKIP = {"vendor", "third_party", "build", "results", "evidence", "generated", ".venv"}
+SKIP = {"vendor", "third_party", "build", "results", "evidence", "generated", ".venv", "scripts", ".github"}
 INDEXES = {OWNER, "ECE-Engineering-Portfolio"}
 DOMAINS = (
     ("Digital RTL", "FPGA · RISC-V"),
@@ -29,6 +34,7 @@ DOMAINS = (
     ("Physical design", "SKY130 · STA"),
     ("CMOS simulation", "Noise · Delay"),
     ("Design verification", "UVM · SVA"),
+    ("Embedded systems", "FreeRTOS · AVR"),
 )
 
 
@@ -85,13 +91,13 @@ def ranking(projects):
         totals.update(sizes)
     if not all(totals[name] for name in LANGUAGES):
         raise ValueError("Every listed language must have measured source bytes")
-    return totals.most_common(), sum(totals.values())
+    return sorted(totals.items(), key=lambda row: (-row[1], row[0])), sum(totals.values())
 
 
 def graphic(projects, compact=False):
     counts, total = ranking(projects)
-    width, height = (420, 392) if compact else (852, 190)
-    second = "0 202" if compact else "432 0"
+    width, height = (420, 460) if compact else (852, 224)
+    second = "0 236" if compact else "432 0"
     summary = ", ".join(f"{name} {n / total:.1%}" for name, n in counts)
     label = escape("Most Used Languages. "
                    + summary + ". Key ECE domains include "
@@ -104,13 +110,13 @@ def graphic(projects, compact=False):
         bars.append(f'    <rect x="{x:.2f}" y="61" width="{368*n/total:.2f}" height="11" fill="{color}"/>')
         offset += n
         left, right = 26, 394
-        y = 111 + i * 40
+        y = 98 + i * 27
         rows.append(f'    <circle cx="{left+6}" cy="{y-5}" r="6" fill="{color}"/>'
                     f'<text x="{left+21}" y="{y}">{escape(name)}</text>'
                     f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
     domains = []
     for i, (name, example) in enumerate(DOMAINS):
-        y = 68 + i * 24
+        y = 66 + i * 28
         domains.append(f'    <circle cx="31" cy="{y-5}" r="3.5" fill="#14a49a"/>'
                        f'<text x="45" y="{y}">{escape(name)}</text>'
                        f'<text x="394" y="{y}" text-anchor="end" font-size="15" class="muted">{escape(example)}</text>')
@@ -133,7 +139,7 @@ def graphic(projects, compact=False):
   <clipPath id="track"><rect x="26" y="61" width="368" height="11" rx="5.5"/></clipPath>
 </defs>
 <g font-size="17">
-  <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
+  <rect class="card" x="0.5" y="0.5" width="419" height="223" rx="10"/>
   <text class="title" x="26" y="38">Most Used Languages</text>
   <g clip-path="url(#track)">
 {chr(10).join(bars)}
@@ -142,7 +148,7 @@ def graphic(projects, compact=False):
 {chr(10).join(rows)}
   </g>
   <g transform="translate({second})">
-    <rect class="card" x="0.5" y="0.5" width="419" height="189" rx="10"/>
+    <rect class="card" x="0.5" y="0.5" width="419" height="223" rx="10"/>
     <text class="title" x="26" y="38">Key ECE domains</text>
 {chr(10).join(domains)}
   </g>

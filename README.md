@@ -35,7 +35,7 @@ I design digital hardware in Verilog and verify it with SystemVerilog and UVM. M
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/portfolio-analytics-mobile.svg">
-  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 55.6%, Verilog 44.4%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification.">
+  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 45.1%, Verilog 35.9%, C 15.4%, C++ 2.0%, Assembly 1.6%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification, Embedded systems.">
 </picture>
 
 ## 🌐 Connect With Me

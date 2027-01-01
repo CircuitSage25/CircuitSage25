@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
-from analytics import graphic, ranking, snapshot, source_sizes
+from analytics import DOMAINS, graphic, ranking, snapshot, source_sizes
 
 for item in ('LICENSE', 'README.md', '.github/metadata.txt', '.gitignore'):
     assert Path(item).stat().st_size, item
@@ -23,10 +23,14 @@ markup = Path('README.md').read_text()
 for asset in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', markup):
     ET.parse(asset)
 projects = snapshot()
-# Count HDL only. Exclude automation, SPICE, build products and symlinks.
+# Count authored hardware, firmware and tests. Skip support files and vendor code.
 sample = {"truncated": False, "tree": [
     {"path": path, "size": size, "mode": "100644", "type": "blob"}
     for path, size in [("rtl/core.v", 110), ("rtl/constants.vh", 5), ("tb/check.sv", 39),
+                       ("src/main.c", 23), ("src/setup.h", 6), ("tests/board.c", 2),
+                       ("src/uno.ino", 13), ("src/driver.cpp", 5), ("src/driver.hpp", 3),
+                       ("src/sort.asm", 7), ("tb/directed.S", 3),
+                       ("vendor/i8080/i8080.c", 5000), ("scripts/setup.c", 75),
                        ("scripts/check.py", 37), ("spice/transfer.cir", 9),
                        ("build/netlist.v", 999), ("results/plot.py", 99), ("README.md", 70)]
 ]}
@@ -38,9 +42,9 @@ except ValueError:
 else:
     raise AssertionError("Incomplete repository trees must be rejected")
 assert ranking({"sample": source_sizes(sample)}) == (
-    [("Verilog", 115), ("SystemVerilog", 39)], 154)
+    [("Verilog", 115), ("SystemVerilog", 39), ("C", 31), ("C++", 21), ("Assembly", 10)], 216)
 top, total = ranking(projects)
-assert {lang for lang, _ in top} == {"Verilog", "SystemVerilog"}
+assert {lang for lang, _ in top} == {"Verilog", "SystemVerilog", "C", "C++", "Assembly"}
 assert top == sorted(top, key=lambda pair: pair[1], reverse=True)
 assert "/scripts/" not in markup
 analytics_section = markup.split('## Portfolio analytics', 1)[1].split('## ', 1)[0]
@@ -54,10 +58,18 @@ for compact, name in ((False, 'portfolio-analytics.svg'), (True, 'portfolio-anal
     assert f'"assets/{name}"' in analytics_section
     assert (Path('assets') / name).read_text() == expected, name
     labels = [node.text for node in ET.fromstring(expected).findall('.//{*}text')]
-    assert labels[:5] == ['Most Used Languages'] + [
+    assert labels[:1 + 2*len(top)] == ['Most Used Languages'] + [
         value for lang, n in top for value in (lang, f'{n/total:.1%}')
     ]
     assert [s for s in labels if s.endswith('%')] == [f'{n/total:.1%}' for _, n in top]
+    assert labels[1 + 2*len(top):] == ["Key ECE domains"] + [
+        text for pair in DOMAINS for text in pair
+    ]
+    assert all(name in labels for name in ("Embedded systems", "FreeRTOS · AVR"))
+    bars = ET.fromstring(expected).findall(".//{*}g[@clip-path]/{*}rect")
+    assert len(bars) == len(top)
+    for bar, (_, count) in zip(bars, top):
+        assert abs(float(bar.get("width")) - 368*count/total) < .006
     assert not re.search(r'\d+ projects?\b', expected)
     assert ET.fromstring(expected).get('aria-label') in markup, name
 print('PASS desktop and mobile analytics match the README and domain list')

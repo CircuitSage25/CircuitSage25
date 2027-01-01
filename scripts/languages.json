@@ -1,6 +1,11 @@
 {
-  "8051-Microcontroller-Lab": {},
-  "8085-Assembly-Programming-Lab": {},
+  "8051-Microcontroller-Lab": {
+    "C": 1094
+  },
+  "8085-Assembly-Programming-Lab": {
+    "Assembly": 1510,
+    "C": 5104
+  },
   "AES128-Hardware-Accelerator": {
     "SystemVerilog": 1412,
     "Verilog": 12541
@@ -17,7 +22,10 @@
     "SystemVerilog": 8124,
     "Verilog": 2406
   },
-  "Arduino-Sensor-Interfacing": {},
+  "Arduino-Sensor-Interfacing": {
+    "C": 5525,
+    "C++": 877
+  },
   "Asynchronous-FIFO-Design": {
     "SystemVerilog": 3190,
     "Verilog": 4237
@@ -38,7 +46,9 @@
     "SystemVerilog": 2800,
     "Verilog": 750
   },
-  "Embedded-C-Programming-Lab": {},
+  "Embedded-C-Programming-Lab": {
+    "C": 6828
+  },
   "FPGA-Digital-System-Design": {
     "SystemVerilog": 4261,
     "Verilog": 3215
@@ -47,7 +57,9 @@
     "SystemVerilog": 2676,
     "Verilog": 2835
   },
-  "FreeRTOS-Embedded-Projects": {},
+  "FreeRTOS-Embedded-Projects": {
+    "C": 4419
+  },
   "Functional-Coverage-Lab": {
     "SystemVerilog": 4082
   },
@@ -55,16 +67,21 @@
     "SystemVerilog": 1706,
     "Verilog": 1183
   },
-  "IMU-Based-Posture-Monitoring": {},
+  "IMU-Based-Posture-Monitoring": {
+    "C": 8731,
+    "C++": 3246
+  },
   "Low-Power-RTL-Design": {
     "SystemVerilog": 3355,
     "Verilog": 555
   },
   "RISC-V-Pipelined-Processor": {
+    "Assembly": 934,
     "SystemVerilog": 3674,
     "Verilog": 6823
   },
   "RISC-V-Single-Cycle-Processor": {
+    "Assembly": 934,
     "SystemVerilog": 3674,
     "Verilog": 4970
   },
