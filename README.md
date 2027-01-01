@@ -2,7 +2,7 @@
 
 **Electronics and Communication Engineering** · B.Tech student at **IIIT Una**
 
-I’m interested in VLSI, digital design and computer architecture. I enjoy designing hardware in Verilog, verifying it with SystemVerilog and UVM, and exploring how design choices affect timing, area and power.
+I design digital hardware in Verilog and verify it with SystemVerilog and UVM. My interests span VLSI, computer architecture and embedded systems, from timing and power in digital circuits to how firmware interacts with sensors and peripherals.
 
 [**Engineering portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Verification reports](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md) · [Project roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
@@ -28,7 +28,8 @@ I’m interested in VLSI, digital design and computer architecture. I enjoy desi
 - **Yosys** synthesizes RTL into logic netlists for structural checks and simulation.
 - **OpenSTA** checks setup and hold timing. **OpenLane** runs placement, routing and layout checks.
 - **ngspice** models transistor circuits for DC and transient analysis.
-- **nextpnr** places and routes FPGA designs. **simavr** runs AVR firmware and records pin transitions.
+- **nextpnr** places and routes FPGA designs.
+- **simavr** and **µCsim** run microcontroller firmware. **Wokwi** diagrams show sensor and peripheral connections.
 
 ## Portfolio analytics
 

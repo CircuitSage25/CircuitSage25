@@ -1,4 +1,6 @@
 {
+  "8051-Microcontroller-Lab": {},
+  "8085-Assembly-Programming-Lab": {},
   "AES128-Hardware-Accelerator": {
     "SystemVerilog": 1412,
     "Verilog": 12541
@@ -15,6 +17,7 @@
     "SystemVerilog": 8124,
     "Verilog": 2406
   },
+  "Arduino-Sensor-Interfacing": {},
   "Asynchronous-FIFO-Design": {
     "SystemVerilog": 3190,
     "Verilog": 4237
@@ -44,6 +47,7 @@
     "SystemVerilog": 2676,
     "Verilog": 2835
   },
+  "FreeRTOS-Embedded-Projects": {},
   "Functional-Coverage-Lab": {
     "SystemVerilog": 4082
   },
@@ -51,6 +55,7 @@
     "SystemVerilog": 1706,
     "Verilog": 1183
   },
+  "IMU-Based-Posture-Monitoring": {},
   "Low-Power-RTL-Design": {
     "SystemVerilog": 3355,
     "Verilog": 555
@@ -107,5 +112,6 @@
   "Verilog-Sequential-Circuits": {
     "SystemVerilog": 2250,
     "Verilog": 1008
-  }
+  },
+  "lawish": {}
 }
