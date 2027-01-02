@@ -30,7 +30,8 @@ I design digital hardware in Verilog and verify it with SystemVerilog and UVM. I
 - **ngspice** models transistor circuits for DC and transient analysis.
 - **nextpnr** places and routes FPGA designs.
 - **simavr** and **µCsim** run microcontroller firmware. **Wokwi** diagrams show sensor and peripheral connections.
-- **NumPy and SciPy** model modulation, error correction and channel capacity. **Matplotlib** plots the results, and **GNU Octave** independently checks OFDM.
+- **MATLAB** simulates communication systems and exports waveforms, spectra and error-rate plots.
+- **NumPy, SciPy and Matplotlib** provide independent numerical comparisons. **GNU Octave** checks the OFDM model.
 
 ## Portfolio analytics
 
