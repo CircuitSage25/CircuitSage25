@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages. SystemVerilog 45.1%, Verilog 35.9%, C 15.4%, C++ 2.0%, Assembly 1.6%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification, Embedded systems."
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages. SystemVerilog 45.1%, Verilog 35.9%, C 15.4%, C++ 2.0%, Assembly 1.6%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification, Embedded systems, Communications."
   width="420" height="460" viewBox="0 0 420 460">
-<title>Most Used Languages. SystemVerilog 45.1%, Verilog 35.9%, C 15.4%, C++ 2.0%, Assembly 1.6%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification, Embedded systems.</title>
+<title>Most Used Languages. SystemVerilog 45.1%, Verilog 35.9%, C 15.4%, C++ 2.0%, Assembly 1.6%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification, Embedded systems, Communications.</title>
 <style>
   .card { fill:#ffffff; stroke:#d0d7de }
   .title { font-weight:700; font-size:22px; fill:#2069cb }
@@ -36,12 +36,13 @@
   <g transform="translate(0 236)">
     <rect class="card" x="0.5" y="0.5" width="419" height="223" rx="10"/>
     <text class="title" x="26" y="38">Key ECE domains</text>
-    <circle cx="31" cy="61" r="3.5" fill="#14a49a"/><text x="45" y="66">Digital RTL</text><text x="394" y="66" text-anchor="end" font-size="15" class="muted">FPGA · RISC-V</text>
-    <circle cx="31" cy="89" r="3.5" fill="#14a49a"/><text x="45" y="94">Interfaces</text><text x="394" y="94" text-anchor="end" font-size="15" class="muted">UART · SPI · AXI4-Lite</text>
-    <circle cx="31" cy="117" r="3.5" fill="#14a49a"/><text x="45" y="122">Physical design</text><text x="394" y="122" text-anchor="end" font-size="15" class="muted">SKY130 · STA</text>
-    <circle cx="31" cy="145" r="3.5" fill="#14a49a"/><text x="45" y="150">CMOS simulation</text><text x="394" y="150" text-anchor="end" font-size="15" class="muted">Noise · Delay</text>
-    <circle cx="31" cy="173" r="3.5" fill="#14a49a"/><text x="45" y="178">Design verification</text><text x="394" y="178" text-anchor="end" font-size="15" class="muted">UVM · SVA</text>
-    <circle cx="31" cy="201" r="3.5" fill="#14a49a"/><text x="45" y="206">Embedded systems</text><text x="394" y="206" text-anchor="end" font-size="15" class="muted">FreeRTOS · AVR</text>
+    <circle cx="31" cy="57" r="3.5" fill="#14a49a"/><text x="45" y="62">Digital RTL</text><text x="394" y="62" text-anchor="end" font-size="15" class="muted">FPGA · RISC-V</text>
+    <circle cx="31" cy="81" r="3.5" fill="#14a49a"/><text x="45" y="86">Interfaces</text><text x="394" y="86" text-anchor="end" font-size="15" class="muted">UART · SPI · AXI4-Lite</text>
+    <circle cx="31" cy="105" r="3.5" fill="#14a49a"/><text x="45" y="110">Physical design</text><text x="394" y="110" text-anchor="end" font-size="15" class="muted">SKY130 · STA</text>
+    <circle cx="31" cy="129" r="3.5" fill="#14a49a"/><text x="45" y="134">CMOS simulation</text><text x="394" y="134" text-anchor="end" font-size="15" class="muted">Noise · Delay</text>
+    <circle cx="31" cy="153" r="3.5" fill="#14a49a"/><text x="45" y="158">Design verification</text><text x="394" y="158" text-anchor="end" font-size="15" class="muted">UVM · SVA</text>
+    <circle cx="31" cy="177" r="3.5" fill="#14a49a"/><text x="45" y="182">Embedded systems</text><text x="394" y="182" text-anchor="end" font-size="15" class="muted">FreeRTOS · AVR</text>
+    <circle cx="31" cy="201" r="3.5" fill="#14a49a"/><text x="45" y="206">Communications</text><text x="394" y="206" text-anchor="end" font-size="15" class="muted">OFDM · QAM · BER</text>
   </g>
 </g>
 </svg>

@@ -2,7 +2,7 @@
 
 **Electronics and Communication Engineering** · B.Tech student at **IIIT Una**
 
-I design digital hardware in Verilog and verify it with SystemVerilog and UVM. My interests span VLSI, computer architecture and embedded systems, from timing and power in digital circuits to how firmware interacts with sensors and peripherals.
+I design digital hardware in Verilog and verify it with SystemVerilog and UVM. I study how timing and power shape digital circuits, how firmware interacts with sensors, and how communication systems carry data through noise.
 
 [**Engineering portfolio**](https://github.com/CircuitSage25/ECE-Engineering-Portfolio) · [Verification reports](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/VERIFICATION.md) · [Project roadmap](https://github.com/CircuitSage25/ECE-Engineering-Portfolio/blob/main/PORTFOLIO_ROADMAP.md)
 
@@ -30,12 +30,13 @@ I design digital hardware in Verilog and verify it with SystemVerilog and UVM. M
 - **ngspice** models transistor circuits for DC and transient analysis.
 - **nextpnr** places and routes FPGA designs.
 - **simavr** and **µCsim** run microcontroller firmware. **Wokwi** diagrams show sensor and peripheral connections.
+- **SciPy and Matplotlib** help me compare simulated spectra and error rates with theory. **GNU Octave** provides an independent check of multicarrier models.
 
 ## Portfolio analytics
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/portfolio-analytics-mobile.svg">
-  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 45.1%, Verilog 35.9%, C 15.4%, C++ 2.0%, Assembly 1.6%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification, Embedded systems.">
+  <img src="assets/portfolio-analytics.svg" alt="Most Used Languages. SystemVerilog 45.1%, Verilog 35.9%, C 15.4%, C++ 2.0%, Assembly 1.6%. Key ECE domains include Digital RTL, Interfaces, Physical design, CMOS simulation, Design verification, Embedded systems, Communications.">
 </picture>
 
 ## 🌐 Connect With Me

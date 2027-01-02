@@ -35,6 +35,7 @@ DOMAINS = (
     ("CMOS simulation", "Noise · Delay"),
     ("Design verification", "UVM · SVA"),
     ("Embedded systems", "FreeRTOS · AVR"),
+    ("Communications", "OFDM · QAM · BER"),
 )
 
 
@@ -116,7 +117,7 @@ def graphic(projects, compact=False):
                     f'<text x="{right}" y="{y}" text-anchor="end" class="muted">{n/total:.1%}</text>')
     domains = []
     for i, (name, example) in enumerate(DOMAINS):
-        y = 66 + i * 28
+        y = 62 + i * 24
         domains.append(f'    <circle cx="31" cy="{y-5}" r="3.5" fill="#14a49a"/>'
                        f'<text x="45" y="{y}">{escape(name)}</text>'
                        f'<text x="394" y="{y}" text-anchor="end" font-size="15" class="muted">{escape(example)}</text>')

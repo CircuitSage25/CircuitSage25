@@ -65,7 +65,7 @@ for compact, name in ((False, 'portfolio-analytics.svg'), (True, 'portfolio-anal
     assert labels[1 + 2*len(top):] == ["Key ECE domains"] + [
         text for pair in DOMAINS for text in pair
     ]
-    assert all(name in labels for name in ("Embedded systems", "FreeRTOS · AVR"))
+    assert all(name in labels for name in ("Embedded systems", "FreeRTOS · AVR", "Communications", "OFDM · QAM · BER"))
     bars = ET.fromstring(expected).findall(".//{*}g[@clip-path]/{*}rect")
     assert len(bars) == len(top)
     for bar, (_, count) in zip(bars, top):

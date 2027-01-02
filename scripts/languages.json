@@ -22,6 +22,7 @@
     "SystemVerilog": 8124,
     "Verilog": 2406
   },
+  "Analog-Communication-Lab": {},
   "Arduino-Sensor-Interfacing": {
     "C": 5525,
     "C++": 877
@@ -42,6 +43,7 @@
   "Constrained-Random-Verification": {
     "SystemVerilog": 4671
   },
+  "Digital-Modulation-Simulator": {},
   "Dual-Port-RAM-Verification": {
     "SystemVerilog": 2800,
     "Verilog": 750
@@ -49,6 +51,7 @@
   "Embedded-C-Programming-Lab": {
     "C": 6828
   },
+  "Error-Correction-Coding-Lab": {},
   "FPGA-Digital-System-Design": {
     "SystemVerilog": 4261,
     "Verilog": 3215
@@ -75,6 +78,7 @@
     "SystemVerilog": 3355,
     "Verilog": 555
   },
+  "OFDM-Communication-System": {},
   "RISC-V-Pipelined-Processor": {
     "Assembly": 934,
     "SystemVerilog": 3674,
