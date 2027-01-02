@@ -30,7 +30,7 @@ I design digital hardware in Verilog and verify it with SystemVerilog and UVM. I
 - **ngspice** models transistor circuits for DC and transient analysis.
 - **nextpnr** places and routes FPGA designs.
 - **simavr** and **µCsim** run microcontroller firmware. **Wokwi** diagrams show sensor and peripheral connections.
-- **SciPy and Matplotlib** help me compare simulated spectra and error rates with theory. **GNU Octave** provides an independent check of multicarrier models.
+- **NumPy and SciPy** model modulation, error correction and channel capacity. **Matplotlib** plots the results, and **GNU Octave** independently checks OFDM.
 
 ## Portfolio analytics
 
